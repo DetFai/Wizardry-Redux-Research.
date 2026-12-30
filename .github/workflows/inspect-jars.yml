@@ -1,0 +1,42 @@
+
+name: Inspect RPG and Wizardry JARs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository files
+        uses: actions/checkout@v4
+
+      - name: Inspect JAR files
+        run: |
+          mkdir -p extracted/wizardry extracted/rpg
+
+          WIZARDRY=$(find . -maxdepth 1 -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
+          RPG=$(find . -maxdepth 1 -name 'our_rpg_core*.jar' | head -n 1)
+
+          if [ -z "$WIZARDRY" ]; then
+            echo "ERROR: Wizardry JAR not found"
+            exit 1
+          fi
+
+          if [ -z "$RPG" ]; then
+            echo "ERROR: Our RPG Core JAR not found"
+            exit 1
+          fi
+
+          echo "=== WIZARDRY CLASSES RELATED TO MANA ==="
+          unzip -Z1 "$WIZARDRY" | grep -Ei 'mana|wizarddata|spellmodifier|spell.*cost|cost.*spell' || true
+
+          echo "=== RPG CORE CLASSES ==="
+          unzip -Z1 "$RPG" | grep '\.class$' || true
+
+          echo "=== RPG CORE STRINGS ==="
+          unzip -p "$RPG" '*.class' | strings | grep -Ei 'strength|agility|vitality|intelligence|spirit|experience|boss|elite|mana|level' || true
+
+          echo "=== WIZARDRY MANA REFERENCES ==="
+          unzip -p "$WIZARDRY" '*.class' | strings | grep -Ei 'getMana|setMana|consumeMana|rechargeMana|getManaCapacity|mana' | sort -u | head -n 300 || true
