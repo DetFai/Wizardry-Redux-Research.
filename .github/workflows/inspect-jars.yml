@@ -20,22 +20,26 @@ jobs:
           WIZARDRY=$(find . -type f -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
 
           if [ -z "$WIZARDRY" ]; then
-            echo "Wizardry Redux JAR not found!"
+            echo "ERROR: Wizardry Redux JAR not found"
             exit 1
           fi
 
           echo "WIZARDRY=$WIZARDRY" >> "$GITHUB_ENV"
+          echo "Found: $WIZARDRY"
 
-      - name: Inspect spell casting classes
+      - name: Inspect targeted classes
         run: |
           mkdir -p research
-          REPORT="research/spell-casting-report.txt"
+          REPORT="research/spell-casting-targeted.txt"
 
-          echo "WIZARDRY SPELL CASTING REPORT" > "$REPORT"
+          echo "WIZARDRY TARGETED SPELL CASTING RESEARCH" > "$REPORT"
 
-          jar tf "$WIZARDRY" \
-            | grep -E '(PlayerCastContext|CastContext|Spell|CastItemUtils|ICastItem|SpellCastEvent).*\.class$' \
-            > research/classes.txt || true
+          jar tf "$WIZARDRY" | grep -E \
+            '(^|/)(PlayerCastContext|CastContext|Spell|CastItemUtils|ICastItem|SpellCastEvent)(\$[^/]*)?\.class$' \
+            | sort -u > research/targeted-classes.txt || true
+
+          echo "=== FOUND CLASSES ===" >> "$REPORT"
+          cat research/targeted-classes.txt >> "$REPORT"
 
           while IFS= read -r CLASS_PATH; do
             [ -z "$CLASS_PATH" ] && continue
@@ -43,23 +47,34 @@ jobs:
             CLASS=$(echo "$CLASS_PATH" | sed 's#/#.#g; s#\.class$##')
 
             echo "" >> "$REPORT"
-            echo "===== $CLASS =====" >> "$REPORT"
+            echo "========================================" >> "$REPORT"
+            echo "CLASS: $CLASS" >> "$REPORT"
+            echo "========================================" >> "$REPORT"
 
-            javap -classpath "$WIZARDRY" -p -c -s "$CLASS" \
+            echo "--- METHOD SIGNATURES ---" >> "$REPORT"
+            javap -classpath "$WIZARDRY" -p -s "$CLASS" \
               >> "$REPORT" 2>&1 || true
 
-          done < research/classes.txt
+            echo "--- MANA AND CAST BYTECODE ---" >> "$REPORT"
+            javap -classpath "$WIZARDRY" -p -c "$CLASS" 2>/dev/null \
+              | grep -n -C 10 -Ei \
+                'mana|consume|cast\(|SpellCastEvent|canCast|executeSpellCast' \
+              | head -n 220 >> "$REPORT" || true
 
-      - name: Publish report to repository
+          done < research/targeted-classes.txt
+
+          echo "Research complete"
+
+      - name: Publish report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add research/spell-casting-report.txt research/classes.txt
+          git add research/spell-casting-targeted.txt research/targeted-classes.txt
 
           if git diff --cached --quiet; then
-            echo "No report changes"
+            echo "No changes to publish"
           else
-            git commit -m "Add Wizardry spell casting research"
+            git commit -m "Add targeted spell casting research"
             git push origin HEAD:${GITHUB_REF_NAME}
           fi
