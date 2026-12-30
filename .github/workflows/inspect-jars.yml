@@ -1,5 +1,5 @@
 
-name: Inspect Wizardry Mana API
+name: Inspect Wizardry Spell Mana Usage
 
 on:
   workflow_dispatch:
@@ -12,18 +12,42 @@ jobs:
       - name: Download repository files
         uses: actions/checkout@v4
 
-      - name: Inspect mana classes
+      - name: Find Wizardry jar
         run: |
-          WIZARDRY=$(find . -maxdepth 1 -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
+          WIZARDRY=$(find . -type f -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
 
-          echo "=== IMANAITEM ==="
-          javap -classpath "$WIZARDRY" -p -s -c \
-            com.binaris.wizardry.api.content.item.IManaItem
+          if [ -z "$WIZARDRY" ]; then
+            echo "ERROR: Wizardry Redux JAR not found"
+            find . -type f
+            exit 1
+          fi
 
-          echo "=== WIZARD ARMOR ITEM ==="
-          javap -classpath "$WIZARDRY" -p -s -c \
-            com.binaris.wizardry.content.item.armor.WizardArmorItem
+          echo "Found: $WIZARDRY"
+          echo "WIZARDRY=$WIZARDRY" >> "$GITHUB_ENV"
 
-          echo "=== MANA FLASK ITEM ==="
-          javap -classpath "$WIZARDRY" -p -s -c \
-            com.binaris.wizardry.content.item.ManaFlaskItem
+      - name: Find spell and mana classes
+        run: |
+          echo "=== RELEVANT CLASSES ==="
+
+          jar tf "$WIZARDRY" | grep -Ei \
+            'spell|wand|casting|mana' || true
+
+      - name: Inspect mana usage in bytecode
+        run: |
+          echo "=== SEARCHING FOR MANA CONSUMPTION ==="
+
+          jar tf "$WIZARDRY" \
+            | grep '\.class$' \
+            | sed 's#/#.#g; s#\.class$##' \
+            | while read CLASS; do
+
+                RESULT=$(javap -classpath "$WIZARDRY" -p -c "$CLASS" 2>/dev/null \
+                  | grep -n -C 5 -Ei \
+                  'consumeMana|rechargeMana|getMana|setMana|SpellCastEvent|castSpell|canCast' || true)
+
+                if [ -n "$RESULT" ]; then
+                  echo ""
+                  echo "===== $CLASS ====="
+                  echo "$RESULT"
+                fi
+              done
