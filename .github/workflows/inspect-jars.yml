@@ -12,19 +12,18 @@ jobs:
       - name: Download repository files
         uses: actions/checkout@v4
 
-      - name: Find mana API classes
+      - name: Inspect mana classes
         run: |
           WIZARDRY=$(find . -maxdepth 1 -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
 
-          mkdir -p extracted
+          echo "=== IMANAITEM ==="
+          javap -classpath "$WIZARDRY" -p -s -c \
+            com.binaris.wizardry.api.content.item.IManaItem
 
-          cd extracted
-          jar xf "../$WIZARDRY"
+          echo "=== WIZARD ARMOR ITEM ==="
+          javap -classpath "$WIZARDRY" -p -s -c \
+            com.binaris.wizardry.content.item.armor.WizardArmorItem
 
-          echo "=== CLASSES CONTAINING MANA METHODS ==="
-
-          grep -R -a -l -E 'getManaCapacity|consumeManaAndSetCooldown|rechargeMana|hasEnoughMana' . --include='*.class' || true
-
-          echo "=== CLASSES CONTAINING MANA VARIABLES ==="
-
-          grep -R -a -l -E 'manaCapacity|MANA_COST|manaCost' . --include='*.class' || true
+          echo "=== MANA FLASK ITEM ==="
+          javap -classpath "$WIZARDRY" -p -s -c \
+            com.binaris.wizardry.content.item.ManaFlaskItem
