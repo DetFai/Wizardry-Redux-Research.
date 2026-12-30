@@ -1,5 +1,5 @@
 
-name: Inspect RPG and Wizardry JARs
+name: Inspect Wizardry Mana API
 
 on:
   workflow_dispatch:
@@ -12,23 +12,19 @@ jobs:
       - name: Download repository files
         uses: actions/checkout@v4
 
-      - name: Inspect mana API
+      - name: Find mana API classes
         run: |
           WIZARDRY=$(find . -maxdepth 1 -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
 
-          if [ -z "$WIZARDRY" ]; then
-            echo "ERROR: Wizardry JAR not found"
-            exit 1
-          fi
+          mkdir -p extracted
 
-          echo "=== SPELL MANAGER DATA ==="
-          javap -classpath "$WIZARDRY" -p -s -c \
-            com.binaris.wizardry.api.content.data.SpellManagerData
+          cd extracted
+          jar xf "../$WIZARDRY"
 
-          echo "=== SPELL MANAGER DATA HOLDER ==="
-          javap -classpath "$WIZARDRY" -p -s -c \
-            com.binaris.wizardry.capabilities.SpellManagerDataHolder
+          echo "=== CLASSES CONTAINING MANA METHODS ==="
 
-          echo "=== SPELL MANAGER PROVIDER ==="
-          javap -classpath "$WIZARDRY" -p -s -c \
-            'com.binaris.wizardry.capabilities.SpellManagerDataHolder$Provider'
+          grep -R -a -l -E 'getManaCapacity|consumeManaAndSetCooldown|rechargeMana|hasEnoughMana' . --include='*.class' || true
+
+          echo "=== CLASSES CONTAINING MANA VARIABLES ==="
+
+          grep -R -a -l -E 'manaCapacity|MANA_COST|manaCost' . --include='*.class' || true
