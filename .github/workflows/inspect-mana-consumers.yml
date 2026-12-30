@@ -1,0 +1,81 @@
+
+name: Inspect Wizardry Mana Consumers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate Wizardry Redux
+        run: |
+          WIZARDRY=$(find . -type f -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
+
+          if [ -z "$WIZARDRY" ]; then
+            echo "ERROR: Wizardry Redux JAR not found"
+            exit 1
+          fi
+
+          echo "WIZARDRY=$WIZARDRY" >> "$GITHUB_ENV"
+          echo "Found: $WIZARDRY"
+
+      - name: Find classes using mana API
+        run: |
+          mkdir -p research/extracted
+          unzip -q "$WIZARDRY" -d research/extracted
+
+          find research/extracted -type f -name '*.class' \
+            -exec grep -a -l -E \
+            'IManaItem|getMana|setMana|consumeMana|rechargeMana|getManaCapacity' {} + \
+            | sort -u > research/mana-class-paths.txt
+
+          echo "Found classes:"
+          wc -l research/mana-class-paths.txt
+
+      - name: Inspect mana consumers
+        run: |
+          REPORT="research/mana-consumers.txt"
+          echo "WIZARDRY MANA CONSUMERS REPORT" > "$REPORT"
+
+          while IFS= read -r CLASS_FILE; do
+            [ -z "$CLASS_FILE" ] && continue
+
+            CLASS=${CLASS_FILE#research/extracted/}
+            CLASS=${CLASS%.class}
+            CLASS=$(echo "$CLASS" | tr '/' '.')
+
+            echo "" >> "$REPORT"
+            echo "====================================" >> "$REPORT"
+            echo "CLASS: $CLASS" >> "$REPORT"
+            echo "====================================" >> "$REPORT"
+
+            javap -classpath "$WIZARDRY" -p -c -s "$CLASS" 2>/dev/null \
+              | grep -n -C 12 -Ei \
+                'IManaItem|getMana|setMana|consumeMana|rechargeMana|getManaCapacity|calcCastCost|executeSpellCast|SpellCastEvent' \
+              | head -n 180 >> "$REPORT" || true
+
+          done < research/mana-class-paths.txt
+
+          echo "Research complete"
+
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add research/mana-consumers.txt research/mana-class-paths.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "Add Wizardry mana consumers research"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
