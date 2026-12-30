@@ -1,0 +1,1834 @@
+WIZARDRY MANA CONSUMERS REPORT
+
+====================================
+CLASS: com.binaris.wizardry.api.content.item.IManaItem
+====================================
+1:Compiled from "IManaItem.java"
+2:public interface com.binaris.wizardry.api.content.item.IManaItem {
+3:  public abstract int getMana(net.minecraft.world.item.ItemStack);
+4-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+5-
+6:  public abstract void setMana(net.minecraft.world.item.ItemStack, int);
+7-    descriptor: (Lnet/minecraft/world/item/ItemStack;I)V
+8-
+9:  public abstract int getManaCapacity(net.minecraft.world.item.ItemStack);
+10-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+11-
+12-  public default boolean showManaInWorkbench(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+13-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z
+14-    Code:
+15-         0: iconst_1
+16-         1: ireturn
+17-
+18:  public default void consumeMana(net.minecraft.world.item.ItemStack, int, net.minecraft.world.entity.LivingEntity);
+19-    descriptor: (Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/entity/LivingEntity;)V
+20-    Code:
+21-         0: aload_3
+22-         1: instanceof    #23                 // class net/minecraft/world/entity/player/Player
+23-         4: ifeq          18
+24-         7: aload_3
+25-         8: checkcast     #23                 // class net/minecraft/world/entity/player/Player
+26-        11: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.m_7500_:()Z
+27-        14: ifeq          18
+28-        17: return
+29-        18: aload_0
+30-        19: aload_1
+31-        20: aload_0
+32-        21: aload_1
+33:        22: invokeinterface #29,  2           // InterfaceMethod getMana:(Lnet/minecraft/world/item/ItemStack;)I
+34-        27: iload_2
+35-        28: isub
+36-        29: iconst_0
+37-        30: invokestatic  #35                 // Method java/lang/Math.max:(II)I
+38:        33: invokeinterface #37,  3           // InterfaceMethod setMana:(Lnet/minecraft/world/item/ItemStack;I)V
+39-        38: return
+40-
+41:  public default void rechargeMana(net.minecraft.world.item.ItemStack, int);
+42-    descriptor: (Lnet/minecraft/world/item/ItemStack;I)V
+43-    Code:
+44-         0: aload_0
+45-         1: aload_1
+46-         2: aload_0
+47-         3: aload_1
+48:         4: invokeinterface #29,  2           // InterfaceMethod getMana:(Lnet/minecraft/world/item/ItemStack;)I
+49-         9: iload_2
+50-        10: iadd
+51-        11: aload_0
+52-        12: aload_1
+53:        13: invokeinterface #44,  2           // InterfaceMethod getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+54-        18: invokestatic  #47                 // Method java/lang/Math.min:(II)I
+55:        21: invokeinterface #37,  3           // InterfaceMethod setMana:(Lnet/minecraft/world/item/ItemStack;I)V
+56-        26: return
+57-
+58-  public default boolean isManaFull(net.minecraft.world.item.ItemStack);
+59-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+60-    Code:
+61-         0: aload_0
+62-         1: aload_1
+63:         2: invokeinterface #29,  2           // InterfaceMethod getMana:(Lnet/minecraft/world/item/ItemStack;)I
+64-         7: aload_0
+65-         8: aload_1
+66:         9: invokeinterface #44,  2           // InterfaceMethod getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+67-        14: if_icmpne     21
+68-        17: iconst_1
+69-        18: goto          22
+70-        21: iconst_0
+71-        22: ireturn
+72-
+73-  public default boolean isManaEmpty(net.minecraft.world.item.ItemStack);
+74-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+75-    Code:
+76-         0: aload_0
+77-         1: aload_1
+78:         2: invokeinterface #29,  2           // InterfaceMethod getMana:(Lnet/minecraft/world/item/ItemStack;)I
+79-         7: ifne          14
+80-        10: iconst_1
+81-        11: goto          15
+82-        14: iconst_0
+83-        15: ireturn
+84-
+85-  public default float getFullness(net.minecraft.world.item.ItemStack);
+86-    descriptor: (Lnet/minecraft/world/item/ItemStack;)F
+87-    Code:
+88-         0: aload_0
+89-         1: aload_1
+90:         2: invokeinterface #29,  2           // InterfaceMethod getMana:(Lnet/minecraft/world/item/ItemStack;)I
+91-         7: i2f
+92-         8: aload_0
+93-         9: aload_1
+94:        10: invokeinterface #44,  2           // InterfaceMethod getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+95-        15: i2f
+96-        16: fdiv
+97-        17: freturn
+98-}
+
+====================================
+CLASS: com.binaris.wizardry.api.content.util.EntityUtil
+====================================
+926-         1: invokespecial #765                // Method java/lang/Object."<init>":()V
+927-         4: return
+928-
+929-  private static boolean lambda$doAllArmorPiecesHaveMana$10(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.EquipmentSlot);
+930-    descriptor: (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)Z
+931-    Code:
+932-         0: aload_0
+933-         1: aload_1
+934-         2: invokevirtual #716                // Method net/minecraft/world/entity/LivingEntity.m_6844_:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+935-         5: invokevirtual #486                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+936-         8: astore_3
+937-         9: aload_3
+938:        10: instanceof    #769                // class com/binaris/wizardry/api/content/item/IManaItem
+939-        13: ifeq          39
+940-        16: aload_3
+941:        17: checkcast     #769                // class com/binaris/wizardry/api/content/item/IManaItem
+942-        20: astore_2
+943-        21: aload_2
+944-        22: aload_0
+945-        23: aload_1
+946-        24: invokevirtual #716                // Method net/minecraft/world/entity/LivingEntity.m_6844_:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+947:        27: invokeinterface #773,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaEmpty:(Lnet/minecraft/world/item/ItemStack;)Z
+948-        32: ifeq          39
+949-        35: iconst_1
+950-        36: goto          40
+951-        39: iconst_0
+952-        40: ireturn
+953-
+954-  private static boolean lambda$isWearingFullMagicArmorSet$9(net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.Element, com.binaris.wizardry.content.item.armor.WizardArmorMaterial, net.minecraft.world.entity.EquipmentSlot);
+955-    descriptor: (Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/Element;Lcom/binaris/wizardry/content/item/armor/WizardArmorMaterial;Lnet/minecraft/world/entity/EquipmentSlot;)Z
+956-    Code:
+957-         0: aload_0
+958-         1: aload_3
+959-         2: invokevirtual #716                // Method net/minecraft/world/entity/LivingEntity.m_6844_:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+
+====================================
+CLASS: com.binaris.wizardry.api.content.util.WorkbenchUtils
+====================================
+1-Compiled from "WorkbenchUtils.java"
+2-public final class com.binaris.wizardry.api.content.util.WorkbenchUtils {
+3:  public static boolean rechargeManaFromCrystals(net.minecraft.world.inventory.Slot, net.minecraft.world.inventory.Slot);
+4-    descriptor: (Lnet/minecraft/world/inventory/Slot;Lnet/minecraft/world/inventory/Slot;)Z
+5-    Code:
+6-         0: aload_0
+7-         1: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+8-         4: astore_2
+9-         5: aload_2
+10-         6: invokevirtual #24                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+11-         9: astore        4
+12-        11: aload         4
+13:        13: instanceof    #26                 // class com/binaris/wizardry/api/content/item/IManaItem
+14-        16: ifeq          28
+15-        19: aload         4
+16:        21: checkcast     #26                 // class com/binaris/wizardry/api/content/item/IManaItem
+17-        24: astore_3
+18-        25: goto          30
+19-        28: iconst_0
+20-        29: ireturn
+21-        30: aload_1
+22-        31: invokevirtual #30                 // Method net/minecraft/world/inventory/Slot.m_6657_:()Z
+23-        34: ifeq          50
+24-        37: aload_3
+25-        38: aload_0
+26-        39: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+27:        42: invokeinterface #34,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaFull:(Lnet/minecraft/world/item/ItemStack;)Z
+28-        47: ifeq          52
+29-        50: iconst_0
+30-        51: ireturn
+31-        52: aload_3
+32-        53: aload_0
+33-        54: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+34:        57: invokeinterface #38,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+35-        62: aload_3
+36-        63: aload_0
+37-        64: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+38:        67: invokeinterface #41,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+39-        72: isub
+40-        73: istore        4
+41-        75: aload_1
+42-        76: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+43:        79: invokestatic  #44                 // Method getManaValuePerCrystal:(Lnet/minecraft/world/item/ItemStack;)I
+44-        82: istore        5
+45-        84: aload_1
+46-        85: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+47-        88: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+48-        91: iload         5
+49-        93: imul
+50-        94: istore        6
+51-        96: iload         6
+52-        98: iload         4
+53-       100: if_icmpge     130
+54-       103: aload_3
+55-       104: aload_0
+56-       105: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+57-       108: iload         6
+58:       110: invokeinterface #52,  3           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+59-       115: aload_1
+60-       116: aload_1
+61-       117: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+62-       120: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+63-       123: invokevirtual #56                 // Method net/minecraft/world/inventory/Slot.m_6201_:(I)Lnet/minecraft/world/item/ItemStack;
+64-       126: pop
+65-       127: goto          166
+66-       130: aload_3
+67-       131: aload_0
+68-       132: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+69-       135: aload_3
+70-       136: aload_0
+71-       137: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+72:       140: invokeinterface #38,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+73:       145: invokeinterface #59,  3           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.setMana:(Lnet/minecraft/world/item/ItemStack;I)V
+74-       150: aload_1
+75-       151: iload         4
+76-       153: i2d
+77-       154: iload         5
+78-       156: i2d
+79-       157: ddiv
+80-       158: invokestatic  #65                 // Method java/lang/Math.ceil:(D)D
+81-       161: d2i
+82-       162: invokevirtual #56                 // Method net/minecraft/world/inventory/Slot.m_6201_:(I)Lnet/minecraft/world/item/ItemStack;
+83-       165: pop
+84-       166: iconst_1
+85-       167: ireturn
+86-
+87:  public static int getManaValuePerCrystal(net.minecraft.world.item.ItemStack);
+88-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+89-    Code:
+90-         0: aload_0
+91-         1: invokevirtual #24                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+92-         4: astore_2
+93-         5: aload_2
+94:         6: instanceof    #26                 // class com/binaris/wizardry/api/content/item/IManaItem
+95-         9: ifeq          25
+96-        12: aload_2
+97:        13: checkcast     #26                 // class com/binaris/wizardry/api/content/item/IManaItem
+98-        16: astore_1
+99-        17: aload_1
+100-        18: aload_0
+101:        19: invokeinterface #41,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+102-        24: ireturn
+103-        25: iconst_0
+104-        26: ireturn
+105-
+106-  public static boolean applySpellBooks(net.minecraft.world.inventory.Slot, net.minecraft.world.inventory.Slot[], com.binaris.wizardry.api.content.spell.SpellContext);
+107-    descriptor: (Lnet/minecraft/world/inventory/Slot;[Lnet/minecraft/world/inventory/Slot;Lcom/binaris/wizardry/api/content/spell/SpellContext;)Z
+108-    Code:
+109-         0: aload_0
+110-         1: invokevirtual #18                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+111-         4: invokestatic  #85                 // Method com/binaris/wizardry/api/content/util/CastItemDataHelper.getSpells:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;
+112-         7: astore_3
+113-         8: iconst_0
+
+====================================
+CLASS: com.binaris.wizardry.client.gui.elements.TooltipElementText$TooltipElementManaReadout
+====================================
+10-         8: invokevirtual #24                 // Method net/minecraft/network/chat/Style.m_131140_:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/Style;
+11-        11: iload_1
+12-        12: iconst_0
+13-        13: anewarray     #26                 // class com/binaris/wizardry/client/gui/elements/TooltipElement
+14-        16: invokespecial #29                 // Method com/binaris/wizardry/client/gui/elements/TooltipElementText."<init>":(Ljava/lang/String;Lnet/minecraft/network/chat/Style;I[Lcom/binaris/wizardry/client/gui/elements/TooltipElement;)V
+15-        19: return
+16-
+17-  protected net.minecraft.network.chat.Component getText(net.minecraft.world.item.ItemStack);
+18-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;
+19-    Code:
+20-         0: aload_1
+21-         1: invokevirtual #41                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+22:         4: checkcast     #43                 // class com/binaris/wizardry/api/content/item/IManaItem
+23-         7: astore_2
+24-         8: ldc           #45                 // String container.ebwizardry.arcane_workbench.mana
+25-        10: iconst_2
+26-        11: anewarray     #47                 // class java/lang/Object
+27-        14: dup
+28-        15: iconst_0
+29-        16: aload_2
+30-        17: aload_1
+31:        18: invokeinterface #51,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+32-        23: invokestatic  #57                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+33-        26: aastore
+34-        27: dup
+35-        28: iconst_1
+36-        29: aload_2
+37-        30: aload_1
+38:        31: invokeinterface #60,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+39-        36: invokestatic  #57                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+40-        39: aastore
+41-        40: invokestatic  #66                 // Method net/minecraft/client/resources/language/I18n.m_118938_:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+42-        43: invokestatic  #72                 // InterfaceMethod net/minecraft/network/chat/Component.m_237113_:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+43-        46: aload_0
+44-        47: invokevirtual #76                 // Method getStyle:()Lnet/minecraft/network/chat/Style;
+45-        50: invokevirtual #82                 // Method net/minecraft/network/chat/MutableComponent.m_130948_:(Lnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/MutableComponent;
+46-        53: areturn
+47-
+48-  protected int getColour(net.minecraft.world.item.ItemStack);
+49-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+50-    Code:
+--
+58-        13: aload_1
+59-        14: invokespecial #93                 // Method com/binaris/wizardry/client/gui/elements/TooltipElementText.getColour:(Lnet/minecraft/world/item/ItemStack;)I
+60-        17: goto          24
+61-        20: aload_2
+62-        21: invokevirtual #99                 // Method net/minecraft/network/chat/TextColor.m_131265_:()I
+63-        24: ireturn
+64-
+65-  protected boolean isVisible(net.minecraft.world.item.ItemStack);
+66-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+67-    Code:
+68-         0: aload_1
+69-         1: invokevirtual #41                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+70:         4: instanceof    #43                 // class com/binaris/wizardry/api/content/item/IManaItem
+71-         7: ifeq          36
+72-        10: aload_1
+73-        11: invokevirtual #41                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+74:        14: checkcast     #43                 // class com/binaris/wizardry/api/content/item/IManaItem
+75-        17: invokestatic  #109                // Method net/minecraft/client/Minecraft.m_91087_:()Lnet/minecraft/client/Minecraft;
+76-        20: getfield      #113                // Field net/minecraft/client/Minecraft.f_91074_:Lnet/minecraft/client/player/LocalPlayer;
+77-        23: aload_1
+78:        24: invokeinterface #117,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.showManaInWorkbench:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z
+79-        29: ifeq          36
+80-        32: iconst_1
+81-        33: goto          37
+82-        36: iconst_0
+83-        37: ireturn
+84-}
+
+====================================
+CLASS: com.binaris.wizardry.content.Forfeit
+====================================
+48-  public com.binaris.wizardry.content.Forfeit(java.lang.String, com.binaris.wizardry.api.content.spell.Element, com.binaris.wizardry.api.content.spell.SpellTier, java.util.function.BiConsumer<net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player>);
+49-    descriptor: (Ljava/lang/String;Lcom/binaris/wizardry/api/content/spell/Element;Lcom/binaris/wizardry/api/content/spell/SpellTier;Ljava/util/function/BiConsumer;)V
+50-    Code:
+51-         0: aload_0
+52-         1: aload_1
+53-         2: invokestatic  #101                // Method com/binaris/wizardry/WizardryMainMod.location:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+54-         5: aload_2
+55-         6: aload_3
+56-         7: aload         4
+57-         9: invokespecial #103                // Method "<init>":(Lnet/minecraft/resources/ResourceLocation;Lcom/binaris/wizardry/api/content/spell/Element;Lcom/binaris/wizardry/api/content/spell/SpellTier;Ljava/util/function/BiConsumer;)V
+58-        12: return
+59-
+60:  public static void onSpellCastPreEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Pre);
+61:    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;)V
+62-    Code:
+63-         0: aload_0
+64:         1: invokevirtual #110                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getCaster:()Lnet/minecraft/world/entity/LivingEntity;
+65-         4: astore_3
+66-         5: aload_3
+67-         6: instanceof    #112                // class net/minecraft/world/entity/player/Player
+68-         9: ifeq          21
+69-        12: aload_3
+70-        13: checkcast     #112                // class net/minecraft/world/entity/player/Player
+71-        16: astore_2
+72-        17: aload_2
+73-        18: goto          22
+74-        21: aconst_null
+75-        22: astore_1
+76-        23: aload_1
+77-        24: ifnull        34
+78-        27: aload_1
+79-        28: invokevirtual #116                // Method net/minecraft/world/entity/player/Player.m_7500_:()Z
+80-        31: ifeq          35
+81-        34: return
+82-        35: aload_0
+83:        36: invokevirtual #120                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSource:()Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+84:        39: getstatic     #124                // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+85-        42: if_acmpeq     56
+86-        45: aload_0
+87:        46: invokevirtual #120                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSource:()Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+88:        49: getstatic     #127                // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.SCROLL:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+89-        52: if_acmpeq     56
+90-        55: return
+91-        56: getstatic     #133                // Field com/binaris/wizardry/core/platform/Services.OBJECT_DATA:Lcom/binaris/wizardry/core/platform/services/IObjectData;
+92-        59: aload_1
+93-        60: invokeinterface #139,  2          // InterfaceMethod com/binaris/wizardry/core/platform/services/IObjectData.getSpellManagerData:(Lnet/minecraft/world/entity/player/Player;)Lcom/binaris/wizardry/api/content/data/SpellManagerData;
+94-        65: astore_2
+95-        66: getstatic     #133                // Field com/binaris/wizardry/core/platform/Services.OBJECT_DATA:Lcom/binaris/wizardry/core/platform/services/IObjectData;
+96-        69: aload_1
+97-        70: invokeinterface #143,  2          // InterfaceMethod com/binaris/wizardry/core/platform/services/IObjectData.getWizardData:(Lnet/minecraft/world/entity/player/Player;)Lcom/binaris/wizardry/api/content/data/WizardData;
+98-        75: astore_3
+99-        76: aload_2
+100-        77: aload_0
+101:        78: invokevirtual #147                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+102-        81: invokeinterface #153,  2          // InterfaceMethod com/binaris/wizardry/api/content/data/SpellManagerData.hasSpellBeenDiscovered:(Lcom/binaris/wizardry/api/content/spell/Spell;)Z
+103-        86: ifeq          90
+104-        89: return
+105-        90: aload_1
+106-        91: aload_2
+107-        92: aload_3
+108-        93: aload_0
+109:        94: invokevirtual #147                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+110-        97: invokestatic  #159                // Method calculateForfeit:(Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/data/SpellManagerData;Lcom/binaris/wizardry/api/content/data/WizardData;Lcom/binaris/wizardry/api/content/spell/Spell;)Lcom/binaris/wizardry/content/Forfeit$ForfeitResult;
+111-       100: astore        4
+112-       102: aload         4
+113-       104: getfield      #163                // Field com/binaris/wizardry/content/Forfeit$ForfeitResult.shouldTrigger:Z
+114-       107: ifne          111
+115-       110: return
+116-       111: aload_0
+117-       112: iconst_1
+118:       113: invokevirtual #167                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.setCanceled:(Z)V
+119-       116: aload_0
+120-       117: aload_1
+121-       118: aload         4
+122-       120: getfield      #170                // Field com/binaris/wizardry/content/Forfeit$ForfeitResult.forfeit:Lcom/binaris/wizardry/content/Forfeit;
+123:       123: invokestatic  #174                // Method applyForfeitToPlayer:(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/content/Forfeit;)V
+124-       126: return
+125-
+126-  private static com.binaris.wizardry.content.Forfeit$ForfeitResult calculateForfeit(net.minecraft.world.entity.player.Player, com.binaris.wizardry.api.content.data.SpellManagerData, com.binaris.wizardry.api.content.data.WizardData, com.binaris.wizardry.api.content.spell.Spell);
+127-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/data/SpellManagerData;Lcom/binaris/wizardry/api/content/data/WizardData;Lcom/binaris/wizardry/api/content/spell/Spell;)Lcom/binaris/wizardry/content/Forfeit$ForfeitResult;
+128-    Code:
+129-         0: getstatic     #191                // Field com/binaris/wizardry/core/config/EBServerConfig.FORFEIT_CHANCE:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+130-         3: invokevirtual #197                // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+131-         6: checkcast     #199                // class java/lang/Float
+132-         9: invokevirtual #203                // Method java/lang/Float.floatValue:()F
+133-        12: fstore        4
+134-        14: aload_0
+135-        15: getstatic     #209                // Field com/binaris/wizardry/setup/registries/EBItems.AMULET_WISDOM:Lcom/binaris/wizardry/api/content/DeferredObject;
+--
+170-        94: ifeq          101
+171-        97: iconst_1
+172-        98: goto          102
+173-       101: iconst_0
+174-       102: istore        9
+175-       104: new           #7                  // class com/binaris/wizardry/content/Forfeit$ForfeitResult
+176-       107: dup
+177-       108: iload         9
+178-       110: aload         8
+179-       112: invokespecial #249                // Method com/binaris/wizardry/content/Forfeit$ForfeitResult."<init>":(ZLcom/binaris/wizardry/content/Forfeit;)V
+180-       115: areturn
+181-
+182:  private static void applyForfeitToPlayer(com.binaris.wizardry.api.content.event.SpellCastEvent$Pre, net.minecraft.world.entity.player.Player, com.binaris.wizardry.content.Forfeit);
+183:    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/content/Forfeit;)V
+184-    Code:
+185-         0: aload_2
+186-         1: ifnonnull     15
+187-         4: aload_1
+188-         5: ldc_w         #259                // String forfeit.ebwizardry.do_nothing
+189-         8: invokestatic  #265                // InterfaceMethod net/minecraft/network/chat/Component.m_237115_:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+190-        11: invokevirtual #269                // Method net/minecraft/world/entity/player/Player.m_213846_:(Lnet/minecraft/network/chat/Component;)V
+191-        14: return
+192-        15: aload_2
+193-        16: aload_0
+194:        17: invokevirtual #273                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getLevel:()Lnet/minecraft/world/level/Level;
+195-        20: aload_1
+196-        21: invokevirtual #277                // Method apply:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;)V
+197-        24: aload_0
+198-        25: aload_1
+199:        26: invokestatic  #281                // Method consumeResourceForForfeit:(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;Lnet/minecraft/world/entity/player/Player;)V
+200-        29: aload_1
+201-        30: instanceof    #283                // class net/minecraft/server/level/ServerPlayer
+202-        33: ifeq          43
+203-        36: getstatic     #289                // Field com/binaris/wizardry/setup/registries/EBAdvancementTriggers.SPELL_FAILURE:Lcom/binaris/wizardry/content/advancement/WizardryAdvancementTrigger;
+204-        39: aload_1
+205-        40: invokevirtual #295                // Method com/binaris/wizardry/content/advancement/WizardryAdvancementTrigger.triggerFor:(Lnet/minecraft/world/entity/player/Player;)V
+206-        43: aload_1
+207-        44: aload_2
+208-        45: invokevirtual #299                // Method getSound:()Lnet/minecraft/sounds/SoundEvent;
+209-        48: fconst_1
+210-        49: fconst_1
+211-        50: invokestatic  #305                // Method com/binaris/wizardry/api/content/util/EntityUtil.playSoundAtPlayer:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/sounds/SoundEvent;FF)V
+212-        53: aload_0
+213:        54: invokevirtual #120                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSource:()Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+214:        57: getstatic     #124                // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+215-        60: if_acmpne     70
+216-        63: aload_2
+217-        64: invokevirtual #309                // Method getMessageForWand:()Lnet/minecraft/network/chat/Component;
+218-        67: goto          74
+219-        70: aload_2
+220-        71: invokevirtual #312                // Method getMessageForScroll:()Lnet/minecraft/network/chat/Component;
+221-        74: astore_3
+222-        75: aload_1
+223-        76: invokevirtual #315                // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+224-        79: getfield      #320                // Field net/minecraft/world/level/Level.f_46443_:Z
+225-        82: ifne          91
+226-        85: aload_1
+227-        86: aload_3
+228-        87: iconst_1
+229-        88: invokevirtual #324                // Method net/minecraft/world/entity/player/Player.m_5661_:(Lnet/minecraft/network/chat/Component;Z)V
+230-        91: return
+231-
+232:  public static void onSpellCastPostEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Post);
+233:    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Post;)V
+234-    Code:
+235-         0: aload_0
+236:         1: invokevirtual #329                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Post.getCaster:()Lnet/minecraft/world/entity/LivingEntity;
+237-         4: astore_2
+238-         5: aload_2
+239-         6: instanceof    #112                // class net/minecraft/world/entity/player/Player
+240-         9: ifeq          20
+241-        12: aload_2
+242-        13: checkcast     #112                // class net/minecraft/world/entity/player/Player
+243-        16: astore_1
+244-        17: goto          21
+245-        20: return
+246-        21: aload_1
+247-        22: instanceof    #283                // class net/minecraft/server/level/ServerPlayer
+248-        25: ifeq          52
+249-        28: aload_1
+250-        29: checkcast     #283                // class net/minecraft/server/level/ServerPlayer
+251-        32: astore_2
+252-        33: getstatic     #333                // Field com/binaris/wizardry/setup/registries/EBAdvancementTriggers.CAST_SPELL:Lcom/binaris/wizardry/content/advancement/SpellCastTrigger;
+253-        36: aload_2
+254-        37: aload_0
+255:        38: invokevirtual #334                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Post.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+256-        41: aload_1
+257-        42: aload_1
+258-        43: invokevirtual #338                // Method net/minecraft/world/entity/player/Player.m_7655_:()Lnet/minecraft/world/InteractionHand;
+259-        46: invokevirtual #342                // Method net/minecraft/world/entity/player/Player.m_21120_:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+260-        49: invokevirtual #348                // Method com/binaris/wizardry/content/advancement/SpellCastTrigger.trigger:(Lnet/minecraft/server/level/ServerPlayer;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/item/ItemStack;)V
+
+====================================
+CLASS: com.binaris.wizardry.content.blockentity.ArcaneWorkbenchBlockEntity
+====================================
+37-
+38-  public static void serverTick(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, com.binaris.wizardry.content.blockentity.ArcaneWorkbenchBlockEntity);
+39-    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lcom/binaris/wizardry/content/blockentity/ArcaneWorkbenchBlockEntity;)V
+40-    Code:
+41-         0: aload_3
+42-         1: bipush        9
+43-         3: invokevirtual #60                 // Method m_8020_:(I)Lnet/minecraft/world/item/ItemStack;
+44-         6: astore        4
+45-         8: aload         4
+46-        10: invokevirtual #64                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+47-        13: astore        6
+48-        15: aload         6
+49:        17: instanceof    #66                 // class com/binaris/wizardry/api/content/item/IManaItem
+50-        20: ifeq          95
+51-        23: aload         6
+52:        25: checkcast     #66                 // class com/binaris/wizardry/api/content/item/IManaItem
+53-        28: astore        5
+54-        30: aload_0
+55-        31: getfield      #72                 // Field net/minecraft/world/level/Level.f_46443_:Z
+56-        34: ifne          95
+57-        37: aload         5
+58-        39: aload         4
+59:        41: invokeinterface #76,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaFull:(Lnet/minecraft/world/item/ItemStack;)Z
+60-        46: ifne          95
+61-        49: aload_0
+62-        50: invokevirtual #80                 // Method net/minecraft/world/level/Level.m_46467_:()J
+63-        53: getstatic     #86                 // Field com/binaris/wizardry/core/config/EBServerConfig.CONDENSER_TICK_INTERVAL:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+64-        56: invokevirtual #89                 // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+65-        59: checkcast     #91                 // class java/lang/Integer
+66-        62: invokevirtual #95                 // Method java/lang/Integer.intValue:()I
+67-        65: i2l
+68-        66: lrem
+69-        67: lconst_0
+70-        68: lcmp
+71-        69: ifne          95
+72-        72: aload         5
+73-        74: aload         4
+74-        76: aload         4
+75-        78: getstatic     #100                // Field com/binaris/wizardry/setup/registries/EBItems.CONDENSER_UPGRADE:Lcom/binaris/wizardry/api/content/DeferredObject;
+76-        81: invokevirtual #27                 // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+77-        84: checkcast     #102                // class net/minecraft/world/item/Item
+78-        87: invokestatic  #108                // Method com/binaris/wizardry/api/content/util/CastItemDataHelper.getUpgradeLevel:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item;)I
+79:        90: invokeinterface #112,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+80-        95: return
+81-
+82-  public static void clientTick(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, com.binaris.wizardry.content.blockentity.ArcaneWorkbenchBlockEntity);
+83-    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lcom/binaris/wizardry/content/blockentity/ArcaneWorkbenchBlockEntity;)V
+84-    Code:
+85-         0: aload_0
+86-         1: getfield      #72                 // Field net/minecraft/world/level/Level.f_46443_:Z
+87-         4: ifne          8
+88-         7: return
+89-         8: aload_3
+90-         9: dup
+91-        10: getfield      #34                 // Field timer:F
+
+====================================
+CLASS: com.binaris.wizardry.content.entity.projectile.ForceArrow
+====================================
+23-    Code:
+24-         0: aload_0
+25-         1: getstatic     #30                 // Field com/binaris/wizardry/setup/registries/EBEntities.FORCE_ARROW:Lcom/binaris/wizardry/api/content/DeferredObject;
+26-         4: invokevirtual #36                 // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+27-         7: checkcast     #38                 // class net/minecraft/world/entity/EntityType
+28-        10: aload_1
+29-        11: invokespecial #14                 // Method com/binaris/wizardry/api/content/entity/projectile/MagicArrowEntity."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+30-        14: aload_0
+31-        15: iconst_0
+32-        16: putfield      #16                 // Field mana:I
+33-        19: return
+34-
+35:  public void setMana(int);
+36-    descriptor: (I)V
+37-    Code:
+38-         0: aload_0
+39-         1: iload_1
+40-         2: putfield      #16                 // Field mana:I
+41-         5: return
+42-
+43-  public net.minecraft.sounds.SoundEvent getSoundEvent(net.minecraft.world.phys.HitResult);
+44-    descriptor: (Lnet/minecraft/world/phys/HitResult;)Lnet/minecraft/sounds/SoundEvent;
+45-    Code:
+46-         0: getstatic     #48                 // Field com/binaris/wizardry/setup/registries/EBSounds.ENTITY_FORCE_ARROW_HIT:Lcom/binaris/wizardry/api/content/DeferredObject;
+47-         3: invokevirtual #36                 // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+--
+171-       104: invokevirtual #207                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+172-       107: astore        6
+173-       109: aload         6
+174-       111: instanceof    #209                // class com/binaris/wizardry/api/content/item/ICastItem
+175-       114: ifeq          179
+176-       117: aload         6
+177-       119: checkcast     #209                // class com/binaris/wizardry/api/content/item/ICastItem
+178-       122: astore        4
+179-       124: aload_3
+180-       125: invokevirtual #207                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+181-       128: astore        6
+182-       130: aload         6
+183:       132: instanceof    #211                // class com/binaris/wizardry/api/content/item/IManaItem
+184-       135: ifeq          179
+185-       138: aload         6
+186:       140: checkcast     #211                // class com/binaris/wizardry/api/content/item/IManaItem
+187-       143: astore        5
+188-       145: aload         4
+189-       147: aload_3
+190-       148: invokeinterface #215,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/ICastItem.getSpells:(Lnet/minecraft/world/item/ItemStack;)[Lcom/binaris/wizardry/api/content/spell/Spell;
+191-       153: invokestatic  #221                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+192-       156: getstatic     #226                // Field com/binaris/wizardry/setup/registries/Spells.FORCE_ARROW:Lcom/binaris/wizardry/api/content/spell/Spell;
+193-       159: invokeinterface #230,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+194-       164: ifeq          179
+195-       167: aload         5
+196-       169: aload_3
+197-       170: aload_0
+198-       171: getfield      #16                 // Field mana:I
+199:       174: invokeinterface #234,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+200-       179: goto          74
+201-       182: return
+202-
+203-  public void tickInGround();
+204-    descriptor: ()V
+205-    Code:
+206-         0: aload_0
+207-         1: invokevirtual #72                 // Method returnManaToCaster:()V
+208-         4: aload_0
+209-         5: invokevirtual #246                // Method m_146870_:()V
+210-         8: return
+211-
+
+====================================
+CLASS: com.binaris.wizardry.content.item.BlankScrollItem
+====================================
+37-        47: iconst_0
+38-        48: ireturn
+39-        49: aload_0
+40-        50: aload         6
+41-        52: aload_2
+42-        53: invokevirtual #26                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+43-        56: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+44-        59: invokevirtual #52                 // Method calculateScrollCost:(Lcom/binaris/wizardry/api/content/spell/Spell;I)I
+45-        62: istore        7
+46-        64: aload_0
+47-        65: aload_3
+48-        66: invokevirtual #26                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+49:        69: invokevirtual #56                 // Method getManaPerCrystal:(Lnet/minecraft/world/item/ItemStack;)I
+50-        72: istore        8
+51-        74: aload_0
+52-        75: aload_3
+53-        76: invokevirtual #26                 // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+54-        79: invokevirtual #48                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+55-        82: iload         8
+56-        84: iload         7
+57-        86: invokevirtual #60                 // Method hasEnoughMana:(III)Z
+58-        89: ifeq          106
+59-        92: aload_0
+60-        93: aload_3
+61-        94: aload_2
+--
+112-         8: imul
+113-         9: istore_3
+114-        10: aload_1
+115-        11: invokevirtual #129                // Method com/binaris/wizardry/api/content/spell/Spell.isInstantCast:()Z
+116-        14: ifne          22
+117-        17: iload_3
+118-        18: bipush        6
+119-        20: imul
+120-        21: istore_3
+121-        22: iload_3
+122-        23: ireturn
+123-
+124:  private int getManaPerCrystal(net.minecraft.world.item.ItemStack);
+125-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+126-    Code:
+127-         0: aload_1
+128-         1: invokevirtual #135                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+129-         4: astore_3
+130-         5: aload_3
+131:         6: instanceof    #137                // class com/binaris/wizardry/api/content/item/IManaItem
+132-         9: ifeq          25
+133-        12: aload_3
+134:        13: checkcast     #137                // class com/binaris/wizardry/api/content/item/IManaItem
+135-        16: astore_2
+136-        17: aload_2
+137-        18: aload_1
+138:        19: invokeinterface #140,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+139-        24: ireturn
+140-        25: getstatic     #146                // Field com/binaris/wizardry/core/config/EBServerConfig.MANA_PER_CRYSTAL:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+141-        28: invokevirtual #152                // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+142-        31: checkcast     #154                // class java/lang/Integer
+143-        34: invokevirtual #157                // Method java/lang/Integer.intValue:()I
+144-        37: ireturn
+145-
+146-  private boolean hasEnoughMana(int, int, int);
+147-    descriptor: (III)Z
+148-    Code:
+149-         0: iload_1
+150-         1: iload_2
+
+====================================
+CLASS: com.binaris.wizardry.content.item.CrystalItem
+====================================
+1-Compiled from "CrystalItem.java"
+2:public class com.binaris.wizardry.content.item.CrystalItem extends net.minecraft.world.item.Item implements com.binaris.wizardry.api.content.item.IManaItem {
+3-  private final int manaCapacity;
+4-    descriptor: I
+5-
+6-  public com.binaris.wizardry.content.item.CrystalItem(int);
+7-    descriptor: (I)V
+8-    Code:
+9-         0: aload_0
+10-         1: new           #9                  // class net/minecraft/world/item/Item$Properties
+11-         4: dup
+12-         5: invokespecial #17                 // Method net/minecraft/world/item/Item$Properties."<init>":()V
+13-         8: invokespecial #20                 // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+14-        11: aload_0
+15-        12: iload_1
+16-        13: putfield      #22                 // Field manaCapacity:I
+17-        16: return
+18-
+19:  public int getMana(net.minecraft.world.item.ItemStack);
+20-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+21-    Code:
+22-         0: aload_0
+23-         1: getfield      #22                 // Field manaCapacity:I
+24-         4: ireturn
+25-
+26:  public void setMana(net.minecraft.world.item.ItemStack, int);
+27-    descriptor: (Lnet/minecraft/world/item/ItemStack;I)V
+28-    Code:
+29-         0: return
+30-
+31:  public int getManaCapacity(net.minecraft.world.item.ItemStack);
+32-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+33-    Code:
+34-         0: aload_0
+35-         1: getfield      #22                 // Field manaCapacity:I
+36-         4: ireturn
+37-
+38-  public boolean showManaInWorkbench(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+39-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z
+40-    Code:
+41-         0: iconst_0
+42-         1: ireturn
+43-
+44:  public void consumeMana(net.minecraft.world.item.ItemStack, int, net.minecraft.world.entity.LivingEntity);
+45-    descriptor: (Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/entity/LivingEntity;)V
+46-    Code:
+47-         0: return
+48-}
+
+====================================
+CLASS: com.binaris.wizardry.content.item.ManaFlaskItem
+====================================
+168-        30: invokeinterface #255,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+169-        35: invokedynamic #267,  0            // InvokeDynamic #2:applyAsDouble:()Ljava/util/function/ToDoubleFunction;
+170-        40: invokestatic  #273                // InterfaceMethod java/util/Comparator.comparingDouble:(Ljava/util/function/ToDoubleFunction;)Ljava/util/Comparator;
+171-        43: invokeinterface #277,  2          // InterfaceMethod java/util/stream/Stream.min:(Ljava/util/Comparator;)Ljava/util/Optional;
+172-        48: aconst_null
+173-        49: invokevirtual #283                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+174-        52: checkcast     #107                // class net/minecraft/world/item/ItemStack
+175-        55: astore        4
+176-        57: aload         4
+177-        59: ifnull        139
+178-        62: aload         4
+179-        64: invokevirtual #287                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+180:        67: checkcast     #289                // class com/binaris/wizardry/api/content/item/IManaItem
+181-        70: aload         4
+182-        72: aload_0
+183-        73: getfield      #32                 // Field size:Lcom/binaris/wizardry/content/item/ManaFlaskItem$Size;
+184-        76: getfield      #292                // Field com/binaris/wizardry/content/item/ManaFlaskItem$Size.capacity:I
+185:        79: invokeinterface #296,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+186-        84: aload_2
+187-        85: getstatic     #301                // Field com/binaris/wizardry/setup/registries/EBSounds.ITEM_MANA_FLASK_USE:Lcom/binaris/wizardry/api/content/DeferredObject;
+188-        88: invokevirtual #307                // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+189-        91: checkcast     #309                // class net/minecraft/sounds/SoundEvent
+190-        94: fconst_1
+191-        95: fconst_1
+192-        96: invokevirtual #313                // Method net/minecraft/world/entity/player/Player.m_5496_:(Lnet/minecraft/sounds/SoundEvent;FF)V
+193-        99: aload_2
+194-       100: getstatic     #316                // Field com/binaris/wizardry/setup/registries/EBSounds.ITEM_MANA_FLASK_RECHARGE:Lcom/binaris/wizardry/api/content/DeferredObject;
+195-       103: invokevirtual #307                // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+196-       106: checkcast     #309                // class net/minecraft/sounds/SoundEvent
+197-       109: ldc           #225                // float 0.7f
+--
+255-        30: invokestatic  #375                // InterfaceMethod net/minecraft/network/chat/Component.m_237110_:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+256-        33: getstatic     #381                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+257-        36: invokevirtual #387                // Method net/minecraft/network/chat/MutableComponent.m_130940_:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+258-        39: invokeinterface #390,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+259-        44: pop
+260-        45: return
+261-
+262-  private static double lambda$findAndChargeItem$2(net.minecraft.world.item.ItemStack);
+263-    descriptor: (Lnet/minecraft/world/item/ItemStack;)D
+264-    Code:
+265-         0: aload_0
+266-         1: invokevirtual #287                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+267:         4: checkcast     #289                // class com/binaris/wizardry/api/content/item/IManaItem
+268-         7: aload_0
+269:         8: invokeinterface #398,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getFullness:(Lnet/minecraft/world/item/ItemStack;)F
+270-        13: f2d
+271-        14: dreturn
+272-
+273-  private static boolean lambda$findAndChargeItem$1(net.minecraft.world.item.ItemStack);
+274-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+275-    Code:
+276-         0: aload_0
+277-         1: invokevirtual #287                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+278:         4: instanceof    #289                // class com/binaris/wizardry/api/content/item/IManaItem
+279-         7: ifeq          30
+280-        10: aload_0
+281-        11: invokevirtual #287                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+282:        14: checkcast     #289                // class com/binaris/wizardry/api/content/item/IManaItem
+283-        17: aload_0
+284:        18: invokeinterface #402,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaFull:(Lnet/minecraft/world/item/ItemStack;)Z
+285-        23: ifne          30
+286-        26: iconst_1
+287-        27: goto          31
+288-        30: iconst_0
+289-        31: ireturn
+290-
+291-  private static boolean lambda$use$0(net.minecraft.world.item.ItemStack);
+292-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+293-    Code:
+294-         0: aload_0
+295-         1: invokevirtual #287                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+296-         4: astore_2
+297-         5: aload_2
+298:         6: instanceof    #289                // class com/binaris/wizardry/api/content/item/IManaItem
+299-         9: ifeq          31
+300-        12: aload_2
+301:        13: checkcast     #289                // class com/binaris/wizardry/api/content/item/IManaItem
+302-        16: astore_1
+303-        17: aload_1
+304-        18: aload_0
+305:        19: invokeinterface #402,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaFull:(Lnet/minecraft/world/item/ItemStack;)Z
+306-        24: ifne          31
+307-        27: iconst_1
+308-        28: goto          32
+309-        31: iconst_0
+310-        32: ireturn
+311-}
+
+====================================
+CLASS: com.binaris.wizardry.content.item.WandItem
+====================================
+1-Compiled from "WandItem.java"
+2:public class com.binaris.wizardry.content.item.WandItem extends net.minecraft.world.item.Item implements com.binaris.wizardry.api.content.item.ICastItem,com.binaris.wizardry.api.content.item.IManaItem,com.binaris.wizardry.api.content.item.IWorkbenchItem,com.binaris.wizardry.api.content.item.ICustomDamageItem,com.binaris.wizardry.api.content.item.ITierValue,com.binaris.wizardry.api.content.item.IElementValue {
+3-  public static final int BASE_SPELL_SLOTS;
+4-    descriptor: I
+5-
+6-  public static final int COOLDOWN_FORFEIT_TICKS;
+7-    descriptor: I
+8-
+9-  public static final int MAX_USE_DURATION;
+10-    descriptor: I
+11-
+12-  private final com.binaris.wizardry.api.content.spell.SpellTier tier;
+13-    descriptor: Lcom/binaris/wizardry/api/content/spell/SpellTier;
+14-
+--
+161-       153: aload_0
+162-       154: aload         11
+163-       156: aload         6
+164-       158: aload_3
+165-       159: iload         8
+166-       161: iload         9
+167-       163: invokevirtual #198                // Method handleContinuousSpellTick:(Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/item/ItemStack;II)V
+168-       166: return
+169-
+170-  public boolean canCast(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+171-    descriptor: (Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+172-    Code:
+173:         0: getstatic     #209                // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+174-         3: aload_2
+175-         4: aload_3
+176:         5: invokestatic  #213                // Method com/binaris/wizardry/api/content/util/CastItemUtils.fireSpellCastEvent:(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+177-         8: ifeq          22
+178-        11: aload_3
+179-        12: invokevirtual #217                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.caster:()Lnet/minecraft/world/entity/player/Player;
+180-        15: bipush        60
+181-        17: invokestatic  #221                // Method com/binaris/wizardry/api/content/util/CastItemUtils.applyCooldownForfeit:(Lnet/minecraft/world/entity/player/Player;I)V
+182-        20: iconst_0
+183-        21: ireturn
+184-        22: aload_0
+185-        23: aload_1
+186-        24: aload_2
+187-        25: aload_3
+188-        26: invokevirtual #114                // Method canCastRequirements:(Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+189-        29: ireturn
+190-
+191-  private boolean canCastRequirements(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+192-    descriptor: (Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+193-    Code:
+194-         0: aload_2
+195-         1: aload_3
+196-         2: invokevirtual #123                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.modifiers:()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+197:         5: invokestatic  #224                // Method com/binaris/wizardry/api/content/util/CastItemUtils.calcCastCost:(Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)I
+198-         8: istore        4
+199-        10: aload_2
+200-        11: invokevirtual #171                // Method com/binaris/wizardry/api/content/spell/Spell.isInstantCast:()Z
+201-        14: ifne          28
+202-        17: iload         4
+203-        19: aload_3
+204-        20: invokevirtual #227                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.castingTicks:()I
+205-        23: invokestatic  #230                // Method com/binaris/wizardry/api/content/util/CastItemUtils.getDistributedCastCost:(II)I
+206-        26: istore        4
+207-        28: iload         4
+208-        30: aload_0
+209-        31: aload_1
+210:        32: invokevirtual #234                // Method getMana:(Lnet/minecraft/world/item/ItemStack;)I
+211-        35: if_icmpgt     83
+212-        38: aload_2
+213-        39: invokevirtual #238                // Method com/binaris/wizardry/api/content/spell/Spell.getTier:()Lcom/binaris/wizardry/api/content/spell/SpellTier;
+214-        42: invokevirtual #241                // Method com/binaris/wizardry/api/content/spell/SpellTier.getLevel:()I
+215-        45: aload_0
+216-        46: getfield      #70                 // Field tier:Lcom/binaris/wizardry/api/content/spell/SpellTier;
+217-        49: invokevirtual #241                // Method com/binaris/wizardry/api/content/spell/SpellTier.getLevel:()I
+218-        52: if_icmpgt     83
+219-        55: aload_1
+220-        56: aload_3
+221-        57: invokevirtual #245                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.world:()Lnet/minecraft/world/level/Level;
+222-        60: invokevirtual #249                // Method net/minecraft/world/level/Level.m_46467_:()J
+--
+237-         0: aload_3
+238-         1: invokevirtual #245                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.world:()Lnet/minecraft/world/level/Level;
+239-         4: getfield      #262                // Field net/minecraft/world/level/Level.f_46443_:Z
+240-         7: ifeq          26
+241-        10: aload_2
+242-        11: invokevirtual #171                // Method com/binaris/wizardry/api/content/spell/Spell.isInstantCast:()Z
+243-        14: ifeq          26
+244-        17: aload_2
+245-        18: invokevirtual #265                // Method com/binaris/wizardry/api/content/spell/Spell.requiresPacket:()Z
+246-        21: ifeq          26
+247-        24: iconst_0
+248-        25: ireturn
+249:        26: getstatic     #209                // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+250-        29: aload_2
+251-        30: aload_3
+252:        31: invokestatic  #268                // Method com/binaris/wizardry/api/content/util/CastItemUtils.executeSpellCast:(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+253-        34: ifne          39
+254-        37: iconst_0
+255-        38: ireturn
+256-        39: aload_3
+257-        40: invokevirtual #217                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.caster:()Lnet/minecraft/world/entity/player/Player;
+258-        43: aload_2
+259-        44: aload_3
+260-        45: invokestatic  #272                // Method com/binaris/wizardry/api/content/util/CastItemUtils.sendSpellCastPacket:(Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)V
+261-        48: aload_2
+262-        49: invokevirtual #171                // Method com/binaris/wizardry/api/content/spell/Spell.isInstantCast:()Z
+263-        52: ifne          66
+264-        55: aload_3
+--
+344-        28: invokeinterface #159,  2          // InterfaceMethod com/binaris/wizardry/core/platform/services/IObjectData.getWizardData:(Lnet/minecraft/world/entity/player/Player;)Lcom/binaris/wizardry/api/content/data/WizardData;
+345-        33: astore        8
+346-        35: aload         8
+347-        37: invokeinterface #164,  1          // InterfaceMethod com/binaris/wizardry/api/content/data/WizardData.getSpellModifiers:()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+348-        42: astore        7
+349-        44: aload_1
+350-        45: invokevirtual #167                // Method net/minecraft/world/item/ItemStack.m_41779_:()I
+351-        48: iload         4
+352-        50: isub
+353-        51: istore        9
+354-        53: aload         6
+355-        55: aload         7
+356:        57: invokestatic  #224                // Method com/binaris/wizardry/api/content/util/CastItemUtils.calcCastCost:(Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)I
+357-        60: istore        10
+358-        62: aload         6
+359-        64: iload         9
+360-        66: iload         10
+361-        68: invokestatic  #342                // Method com/binaris/wizardry/api/content/util/CastItemUtils.getAccumulatedCastCost:(Lcom/binaris/wizardry/api/content/spell/Spell;II)I
+362-        71: istore        11
+363-        73: aload         6
+364-        75: invokevirtual #171                // Method com/binaris/wizardry/api/content/spell/Spell.isInstantCast:()Z
+365-        78: ifne          185
+366-        81: aload         6
+367-        83: invokevirtual #238                // Method com/binaris/wizardry/api/content/spell/Spell.getTier:()Lcom/binaris/wizardry/api/content/spell/SpellTier;
+368-        86: invokevirtual #241                // Method com/binaris/wizardry/api/content/spell/SpellTier.getLevel:()I
+--
+370-        90: getfield      #70                 // Field tier:Lcom/binaris/wizardry/api/content/spell/SpellTier;
+371-        93: invokevirtual #241                // Method com/binaris/wizardry/api/content/spell/SpellTier.getLevel:()I
+372-        96: if_icmpgt     185
+373-        99: new           #344                // class com/binaris/wizardry/api/content/spell/internal/CastContext
+374-       102: dup
+375-       103: aload         5
+376-       105: invokevirtual #304                // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+377-       108: aload         5
+378-       110: iload         9
+379-       112: aload         7
+380-       114: invokespecial #347                // Method com/binaris/wizardry/api/content/spell/internal/CastContext."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;ILcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+381-       117: astore        12
+382:       119: new           #27                 // class com/binaris/wizardry/api/content/event/SpellCastEvent$Finish
+383-       122: dup
+384:       123: getstatic     #209                // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+385-       126: aload         6
+386-       128: aload         12
+387:       130: invokespecial #350                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Finish."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+388-       133: invokestatic  #356                // Method com/binaris/wizardry/core/event/WizardryEventBus.fireEvent:(Lcom/binaris/wizardry/core/event/IWizardryEvent;)Z
+389-       136: pop
+390-       137: aload         6
+391-       139: aload         12
+392-       141: invokevirtual #359                // Method com/binaris/wizardry/api/content/spell/Spell.endCast:(Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+393-       144: aload_2
+394-       145: getfield      #262                // Field net/minecraft/world/level/Level.f_46443_:Z
+395-       148: ifne          185
+396-       151: aload_0
+397-       152: aload_1
+398-       153: iload         11
+399-       155: aload         5
+400:       157: invokevirtual #363                // Method consumeMana:(Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/entity/LivingEntity;)V
+401-       160: aload         5
+402-       162: invokevirtual #256                // Method net/minecraft/world/entity/player/Player.m_7500_:()Z
+403-       165: ifne          178
+404-       168: aload_1
+405-       169: iload         10
+406-       171: aload_2
+407-       172: invokevirtual #249                // Method net/minecraft/world/level/Level.m_46467_:()J
+408-       175: invokestatic  #367                // Method com/binaris/wizardry/api/content/util/CastItemDataHelper.setCurrentCooldown:(Lnet/minecraft/world/item/ItemStack;IJ)V
+409-       178: aload         5
+410-       180: aload         6
+411-       182: invokestatic  #286                // Method com/binaris/wizardry/api/content/util/CastItemUtils.trackSpellUsage:(Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;)V
+412-       185: return
+--
+426-        16: invokevirtual #384                // Method applyUpgradeSlot:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/inventory/Slot;Lnet/minecraft/world/inventory/Slot;)Z
+427-        19: istore        6
+428-        21: iload         6
+
+====================================
+CLASS: com.binaris.wizardry.content.item.WandUpgradeItem
+====================================
+32-        33: astore_2
+33-        34: aload_2
+34-        35: invokeinterface #58,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+35-        40: ifeq          198
+36-        43: aload_2
+37-        44: invokeinterface #62,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+38-        49: checkcast     #64                 // class net/minecraft/world/item/ItemStack
+39-        52: astore_3
+40-        53: aload_3
+41-        54: invokevirtual #68                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+42-        57: astore        5
+43-        59: aload         5
+44:        61: instanceof    #70                 // class com/binaris/wizardry/api/content/item/IManaItem
+45-        64: ifeq          195
+46-        67: aload         5
+47:        69: checkcast     #70                 // class com/binaris/wizardry/api/content/item/IManaItem
+48-        72: astore        4
+49-        74: aload         4
+50-        76: aload_3
+51:        77: invokeinterface #74,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaFull:(Lnet/minecraft/world/item/ItemStack;)Z
+52-        82: ifne          195
+53-        85: aload_3
+54-        86: getstatic     #80                 // Field com/binaris/wizardry/setup/registries/EBItems.SIPHON_UPGRADE:Lcom/binaris/wizardry/api/content/DeferredObject;
+55-        89: invokevirtual #85                 // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+56-        92: checkcast     #4                  // class net/minecraft/world/item/Item
+57-        95: invokestatic  #91                 // Method com/binaris/wizardry/api/content/util/CastItemDataHelper.getUpgradeLevel:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item;)I
+58-        98: ifgt          104
+59-       101: goto          34
+60-       104: getstatic     #97                 // Field com/binaris/wizardry/core/config/EBServerConfig.SIPHON_MANA_PER_LEVEL:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+61-       107: invokevirtual #100                // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+62-       110: checkcast     #102                // class java/lang/Integer
+63-       113: invokevirtual #106                // Method java/lang/Integer.intValue:()I
+--
+83-       162: invokevirtual #85                 // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+84-       165: checkcast     #4                  // class net/minecraft/world/item/Item
+85-       168: invokestatic  #131                // Method com/binaris/wizardry/core/integrations/ArtifactChannel.isEquipped:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/Item;)Z
+86-       171: ifeq          181
+87-       174: fload         5
+88-       176: ldc           #16                 // float 1.3f
+89-       178: fmul
+90-       179: fstore        5
+91-       181: aload         4
+92-       183: aload_3
+93-       184: fload         5
+94-       186: f2i
+95:       187: invokeinterface #135,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+96-       192: goto          198
+97-       195: goto          34
+98-       198: return
+99-
+100-  public static void onLivingHurt(com.binaris.wizardry.api.content.event.EBLivingHurtEvent);
+101-    descriptor: (Lcom/binaris/wizardry/api/content/event/EBLivingHurtEvent;)V
+102-    Code:
+103-         0: aload_0
+104-         1: invokevirtual #149                // Method com/binaris/wizardry/api/content/event/EBLivingHurtEvent.getSource:()Lnet/minecraft/world/damagesource/DamageSource;
+105-         4: invokevirtual #152                // Method net/minecraft/world/damagesource/DamageSource.m_269014_:()Z
+106-         7: ifne          33
+107-        10: aload_0
+--
+114-        25: aload_2
+115-        26: checkcast     #40                 // class net/minecraft/world/entity/player/Player
+116-        29: astore_1
+117-        30: goto          34
+118-        33: return
+119-        34: aload_1
+120-        35: invokevirtual #156                // Method net/minecraft/world/entity/player/Player.m_21205_:()Lnet/minecraft/world/item/ItemStack;
+121-        38: astore_2
+122-        39: aload_2
+123-        40: invokevirtual #68                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+124-        43: astore        4
+125-        45: aload         4
+126:        47: instanceof    #70                 // class com/binaris/wizardry/api/content/item/IManaItem
+127-        50: ifeq          62
+128-        53: aload         4
+129:        55: checkcast     #70                 // class com/binaris/wizardry/api/content/item/IManaItem
+130-        58: astore_3
+131-        59: goto          63
+132-        62: return
+133-        63: aload_2
+134-        64: getstatic     #159                // Field com/binaris/wizardry/setup/registries/EBItems.MELEE_UPGRADE:Lcom/binaris/wizardry/api/content/DeferredObject;
+135-        67: invokevirtual #85                 // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+136-        70: checkcast     #4                  // class net/minecraft/world/item/Item
+137-        73: invokestatic  #91                 // Method com/binaris/wizardry/api/content/util/CastItemDataHelper.getUpgradeLevel:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item;)I
+138-        76: istore        4
+139-        78: iload         4
+140-        80: ifgt          84
+141-        83: return
+142-        84: getstatic     #162                // Field com/binaris/wizardry/core/config/EBServerConfig.MELEE_MANA_PER_LEVEL:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+143-        87: invokevirtual #100                // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+144-        90: checkcast     #102                // class java/lang/Integer
+145-        93: invokevirtual #106                // Method java/lang/Integer.intValue:()I
+146-        96: iload         4
+147-        98: imul
+148-        99: istore        5
+149-       101: aload_1
+150-       102: invokevirtual #165                // Method net/minecraft/world/entity/player/Player.m_7500_:()Z
+151-       105: ifne          121
+152-       108: aload_3
+153-       109: aload_2
+154:       110: invokeinterface #169,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+155-       115: iload         5
+156-       117: if_icmpge     121
+157-       120: return
+158-       121: iload         5
+159-       123: ifle          136
+160-       126: aload_3
+161-       127: aload_2
+162-       128: iload         5
+163-       130: aload_1
+164:       131: invokeinterface #173,  4          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.consumeMana:(Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/entity/LivingEntity;)V
+165-       136: aload_0
+166-       137: aload_0
+167-       138: invokevirtual #177                // Method com/binaris/wizardry/api/content/event/EBLivingHurtEvent.getAmount:()F
+168-       141: getstatic     #180                // Field com/binaris/wizardry/core/config/EBServerConfig.MELEE_DAMAGE_PER_LEVEL:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+169-       144: invokevirtual #100                // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+170-       147: checkcast     #182                // class java/lang/Float
+171-       150: invokevirtual #185                // Method java/lang/Float.floatValue:()F
+172-       153: iload         4
+173-       155: i2f
+174-       156: fmul
+175-       157: fadd
+176-       158: invokevirtual #189                // Method com/binaris/wizardry/api/content/event/EBLivingHurtEvent.setAmount:(F)V
+
+====================================
+CLASS: com.binaris.wizardry.content.item.armor.WizardArmorItem
+====================================
+1-Compiled from "WizardArmorItem.java"
+2:public class com.binaris.wizardry.content.item.armor.WizardArmorItem extends net.minecraft.world.item.ArmorItem implements com.binaris.wizardry.api.content.item.IManaItem,com.binaris.wizardry.api.content.item.ICustomDamageItem,com.binaris.wizardry.api.content.item.IWorkbenchItem,com.binaris.wizardry.api.content.item.IElementValue,com.binaris.wizardry.api.content.item.ICustomAttributesItem {
+3-  private final com.binaris.wizardry.api.content.spell.Element element;
+4-    descriptor: Lcom/binaris/wizardry/api/content/spell/Element;
+5-
+6-  private final com.binaris.wizardry.content.item.armor.WizardArmorMaterial wizardArmorType;
+7-    descriptor: Lcom/binaris/wizardry/content/item/armor/WizardArmorMaterial;
+8-
+9-  public com.binaris.wizardry.content.item.armor.WizardArmorItem(com.binaris.wizardry.content.item.armor.WizardArmorMaterial, net.minecraft.world.item.ArmorItem$Type, com.binaris.wizardry.api.content.spell.Element);
+10-    descriptor: (Lcom/binaris/wizardry/content/item/armor/WizardArmorMaterial;Lnet/minecraft/world/item/ArmorItem$Type;Lcom/binaris/wizardry/api/content/spell/Element;)V
+11-    Code:
+12-         0: aload_0
+13-         1: aload_1
+14-         2: aload_2
+--
+45-         0: return
+46-
+47-  private void applySpellModifiers(net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.content.item.armor.WizardArmorItem, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+48-    descriptor: (Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/content/item/armor/WizardArmorItem;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+49-    Code:
+50-         0: aload_1
+51-         1: aload_2
+52-         2: invokevirtual #84                 // Method m_40402_:()Lnet/minecraft/world/entity/EquipmentSlot;
+53-         5: invokevirtual #90                 // Method net/minecraft/world/entity/LivingEntity.m_6844_:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+54-         8: astore        5
+55-        10: aload_2
+56-        11: aload         5
+57:        13: invokevirtual #94                 // Method getMana:(Lnet/minecraft/world/item/ItemStack;)I
+58-        16: ifne          20
+59-        19: return
+60-        20: aload_3
+61-        21: invokevirtual #102                // Method com/binaris/wizardry/api/content/spell/Spell.getElement:()Lcom/binaris/wizardry/api/content/spell/Element;
+62-        24: aload_2
+63-        25: invokevirtual #105                // Method getEffectiveElement:()Lcom/binaris/wizardry/api/content/spell/Element;
+64-        28: if_acmpne     50
+65-        31: aload         4
+66-        33: ldc           #107                // String ebwizardry.cost
+67-        35: fconst_1
+68-        36: aload_2
+69-        37: invokevirtual #111                // Method getWizardArmorType:()Lcom/binaris/wizardry/content/item/armor/WizardArmorMaterial;
+--
+174-       134: pop
+175-       135: return
+176-
+177-  public void m_6883_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, int, boolean);
+178-    descriptor: (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;IZ)V
+179-    Code:
+180-         0: aload_2
+181-         1: getfield      #216                // Field net/minecraft/world/level/Level.f_46443_:Z
+182-         4: ifeq          8
+183-         7: return
+184-         8: aload_0
+185-         9: aload_1
+186:        10: invokevirtual #94                 // Method getMana:(Lnet/minecraft/world/item/ItemStack;)I
+187-        13: ifne          17
+188-        16: return
+189-        17: aload_3
+190-        18: instanceof    #86                 // class net/minecraft/world/entity/LivingEntity
+191-        21: ifeq          33
+192-        24: aload_3
+193-        25: checkcast     #86                 // class net/minecraft/world/entity/LivingEntity
+194-        28: astore        6
+195-        30: goto          34
+196-        33: return
+197-        34: aload         6
+198-        36: aload_0
+--
+202-        44: invokestatic  #135                // Method com/binaris/wizardry/api/content/util/EntityUtil.isWearingFullMagicArmorSet:(Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/Element;Lcom/binaris/wizardry/content/item/armor/WizardArmorMaterial;)Z
+203-        47: ifeq          66
+204-        50: aload         6
+205-        52: invokestatic  #139                // Method com/binaris/wizardry/api/content/util/EntityUtil.doAllArmorPiecesHaveMana:(Lnet/minecraft/world/entity/LivingEntity;)Z
+206-        55: ifeq          66
+207-        58: aload_0
+208-        59: aload_1
+209-        60: aload         6
+210-        62: aload_2
+211-        63: invokevirtual #218                // Method effectTick:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;)V
+212-        66: return
+213-
+214:  public static void onSpellPreCast(com.binaris.wizardry.api.content.event.SpellCastEvent$Pre);
+215:    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;)V
+216-    Code:
+217-         0: aload_0
+218:         1: invokevirtual #229                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getCaster:()Lnet/minecraft/world/entity/LivingEntity;
+219-         4: ifnull        27
+220-         7: aload_0
+221:         8: invokevirtual #229                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getCaster:()Lnet/minecraft/world/entity/LivingEntity;
+222-        11: astore_2
+223-        12: aload_2
+224-        13: instanceof    #231                // class net/minecraft/world/entity/player/Player
+225-        16: ifeq          27
+226-        19: aload_2
+227-        20: checkcast     #231                // class net/minecraft/world/entity/player/Player
+228-        23: astore_1
+229-        24: goto          28
+230-        27: return
+231-        28: new           #119                // class com/binaris/wizardry/api/content/spell/internal/SpellModifiers
+232-        31: dup
+233-        32: invokespecial #232                // Method com/binaris/wizardry/api/content/spell/internal/SpellModifiers."<init>":()V
+234-        35: astore_2
+235-        36: aload_1
+236-        37: aload_0
+237:        38: invokevirtual #236                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+238-        41: aload_2
+239-        42: invokestatic  #240                // Method collectArmorModifiers:(Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+240-        45: aload_0
+241:        46: invokevirtual #244                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getModifiers:()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+242-        49: aload_2
+243-        50: invokevirtual #248                // Method com/binaris/wizardry/api/content/spell/internal/SpellModifiers.combine:(Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+244-        53: pop
+245-        54: return
+246-
+247-  public static void collectArmorModifiers(net.minecraft.world.entity.player.Player, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+248-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+249-    Code:
+250-         0: getstatic     #257                // Field com/binaris/wizardry/api/content/util/EntityUtil.ARMOR_SLOTS:[Lnet/minecraft/world/entity/EquipmentSlot;
+251-         3: invokestatic  #263                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+252-         6: aload_0
+253-         7: invokedynamic #283,  0            // InvokeDynamic #0:apply:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Function;
+--
+291-        53: invokestatic  #340                // Method com/binaris/wizardry/api/content/util/RegistryUtils.getArmor:(Lcom/binaris/wizardry/content/item/armor/WizardArmorMaterial;Lcom/binaris/wizardry/api/content/spell/Element;Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/Item;
+292-        56: astore        5
+293-        58: new           #96                 // class net/minecraft/world/item/ItemStack
+294-        61: dup
+295-        62: aload         5
+296-        64: invokespecial #343                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+297-        67: astore        6
+298-        69: aload         5
+299-        71: checkcast     #2                  // class com/binaris/wizardry/content/item/armor/WizardArmorItem
+300-        74: aload         6
+301-        76: aload_0
+302-        77: aload_2
+303:        78: invokevirtual #94                 // Method getMana:(Lnet/minecraft/world/item/ItemStack;)I
+304:        81: invokevirtual #347                // Method setMana:(Lnet/minecraft/world/item/ItemStack;I)V
+305-        84: aload         6
+306-        86: aload_2
+307-        87: invokevirtual #351                // Method net/minecraft/world/item/ItemStack.m_41783_:()Lnet/minecraft/nbt/CompoundTag;
+308-        90: invokevirtual #355                // Method net/minecraft/world/item/ItemStack.m_41751_:(Lnet/minecraft/nbt/CompoundTag;)V
+309-        93: aload_3
+310-        94: iconst_1
+311-        95: invokevirtual #359                // Method net/minecraft/world/item/ItemStack.m_41774_:(I)V
+312-        98: aload         6
+313-       100: areturn
+314-
+315-  public boolean onApplyButtonPressed(net.minecraft.world.entity.player.Player, net.minecraft.world.inventory.Slot, net.minecraft.world.inventory.Slot, net.minecraft.world.inventory.Slot, net.minecraft.world.inventory.Slot[]);
+316-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/inventory/Slot;Lnet/minecraft/world/inventory/Slot;Lnet/minecraft/world/inventory/Slot;[Lnet/minecraft/world/inventory/Slot;)Z
+--
+336-        38: aload_2
+337-        39: invokevirtual #377                // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+338-        42: aload         7
+339-        44: invokestatic  #390                // Method net/minecraft/world/item/ItemStack.m_41656_:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+340-        47: ifne          54
+341-        50: iconst_1
+342-        51: goto          55
+343-        54: iconst_0
+344-        55: istore        6
+345-        57: iload         6
+346-        59: aload_2
+347-        60: aload_3
+348:        61: invokestatic  #396                // Method com/binaris/wizardry/api/content/util/WorkbenchUtils.rechargeManaFromCrystals:(Lnet/minecraft/world/inventory/Slot;Lnet/minecraft/world/inventory/Slot;)Z
+349-        64: ior
+350-        65: istore        6
+351-        67: iload         6
+352-        69: ireturn
+353-
+354-  public void setCustomDamage(net.minecraft.world.item.ItemStack, int);
+355-    descriptor: (Lnet/minecraft/world/item/ItemStack;I)V
+356-    Code:
+357-         0: aload_1
+358-         1: invokevirtual #407                // Method net/minecraft/world/item/ItemStack.m_41784_:()Lnet/minecraft/nbt/CompoundTag;
+359-         4: ldc_w         #409                // String Damage
+360-         7: iconst_0
+--
+428-  public int m_142159_(net.minecraft.world.item.ItemStack);
+429-    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+430-    Code:
+431-         0: ldc_w         #454                // int 16747518
+432-         3: ldc_w         #455                // int 9318116
+433-         6: aload_0
+434-         7: aload_1
+
+====================================
+CLASS: com.binaris.wizardry.content.item.artifact.ArcaneDefenseAmuletEffect
+====================================
+25-        21: astore        4
+26-        23: aload         4
+27-        25: invokeinterface #39,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+28-        30: ifeq          80
+29-        33: aload         4
+30-        35: invokeinterface #43,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+31-        40: checkcast     #45                 // class net/minecraft/world/item/ItemStack
+32-        43: astore        5
+33-        45: aload         5
+34-        47: invokevirtual #49                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+35-        50: astore        7
+36-        52: aload         7
+37:        54: instanceof    #51                 // class com/binaris/wizardry/api/content/item/IManaItem
+38-        57: ifeq          77
+39-        60: aload         7
+40:        62: checkcast     #51                 // class com/binaris/wizardry/api/content/item/IManaItem
+41-        65: astore        6
+42-        67: aload         6
+43-        69: aload         5
+44-        71: iconst_1
+45:        72: invokeinterface #55,  3           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+46-        77: goto          23
+47-        80: return
+48-
+49-  public void onTick(net.minecraft.world.entity.LivingEntity, net.minecraft.world.level.Level, com.binaris.wizardry.core.IEffectContext);
+50-    descriptor: (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lcom/binaris/wizardry/core/IEffectContext;)V
+51-    Code:
+52-         0: aload_0
+53-         1: aload_1
+54-         2: aload_2
+55-         3: aload_3
+56-         4: checkcast     #68                 // class com/binaris/wizardry/core/ArtifactEffectContext
+57-         7: invokevirtual #70                 // Method onTick:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lcom/binaris/wizardry/core/ArtifactEffectContext;)V
+
+====================================
+CLASS: com.binaris.wizardry.content.item.artifact.CondensingRingEffect
+====================================
+40-         1: aload_1
+41-         2: aload_2
+42-         3: aload_3
+43-         4: checkcast     #92                 // class com/binaris/wizardry/core/ArtifactEffectContext
+44-         7: invokevirtual #94                 // Method onTick:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lcom/binaris/wizardry/core/ArtifactEffectContext;)V
+45-        10: return
+46-
+47-  private static void lambda$onTick$1(net.minecraft.world.item.ItemStack);
+48-    descriptor: (Lnet/minecraft/world/item/ItemStack;)V
+49-    Code:
+50-         0: aload_0
+51-         1: invokevirtual #100                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+52:         4: checkcast     #102                // class com/binaris/wizardry/api/content/item/IManaItem
+53-         7: aload_0
+54-         8: iconst_1
+55:         9: invokeinterface #106,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+56-        14: return
+57-
+58-  private static boolean lambda$onTick$0(net.minecraft.world.item.ItemStack);
+59-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+60-    Code:
+61-         0: aload_0
+62-         1: invokevirtual #100                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+63:         4: instanceof    #102                // class com/binaris/wizardry/api/content/item/IManaItem
+64-         7: ireturn
+65-}
+
+====================================
+CLASS: com.binaris.wizardry.content.item.artifact.ExtractionRingEffect
+====================================
+43-         2: aload_2
+44-         3: aload_3
+45-         4: aload         4
+46-         6: checkcast     #109                // class com/binaris/wizardry/core/ArtifactEffectContext
+47-         9: invokevirtual #111                // Method onKillEntity:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;Lcom/binaris/wizardry/core/ArtifactEffectContext;)V
+48-        12: return
+49-
+50-  private static void lambda$onKillEntity$1(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+51-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+52-    Code:
+53-         0: aload_1
+54-         1: invokevirtual #117                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+55:         4: checkcast     #119                // class com/binaris/wizardry/api/content/item/IManaItem
+56-         7: aload_1
+57-         8: iconst_4
+58-         9: aload_0
+59-        10: invokevirtual #123                // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+60-        13: getfield      #129                // Field net/minecraft/world/level/Level.f_46441_:Lnet/minecraft/util/RandomSource;
+61-        16: iconst_3
+62-        17: invokeinterface #135,  2          // InterfaceMethod net/minecraft/util/RandomSource.m_188503_:(I)I
+63-        22: iadd
+64:        23: invokeinterface #139,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.rechargeMana:(Lnet/minecraft/world/item/ItemStack;I)V
+65-        28: return
+66-
+67-  private static boolean lambda$onKillEntity$0(net.minecraft.world.item.ItemStack);
+68-    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+69-    Code:
+70-         0: aload_0
+71-         1: invokevirtual #117                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+72:         4: instanceof    #119                // class com/binaris/wizardry/api/content/item/IManaItem
+73-         7: ifeq          30
+74-        10: aload_0
+75-        11: invokevirtual #117                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+76:        14: checkcast     #119                // class com/binaris/wizardry/api/content/item/IManaItem
+77-        17: aload_0
+78:        18: invokeinterface #144,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.isManaFull:(Lnet/minecraft/world/item/ItemStack;)Z
+79-        23: ifne          30
+80-        26: iconst_1
+81-        27: goto          31
+82-        30: iconst_0
+83-        31: ireturn
+84-}
+
+====================================
+CLASS: com.binaris.wizardry.content.item.artifact.HungerCastingCharmEffect
+====================================
+1-Compiled from "HungerCastingCharmEffect.java"
+2-public class com.binaris.wizardry.content.item.artifact.HungerCastingCharmEffect implements com.binaris.wizardry.core.IArtifactEffect {
+3-  public com.binaris.wizardry.content.item.artifact.HungerCastingCharmEffect();
+4-    descriptor: ()V
+5-    Code:
+6-         0: aload_0
+7-         1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+8-         4: return
+9-
+10:  public void onSpellPreCast(com.binaris.wizardry.api.content.event.SpellCastEvent$Pre, com.binaris.wizardry.core.ArtifactEffectContext);
+11:    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;Lcom/binaris/wizardry/core/ArtifactEffectContext;)V
+12-    Code:
+13-         0: aload_1
+14:         1: invokevirtual #30                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getCaster:()Lnet/minecraft/world/entity/LivingEntity;
+15-         4: astore        4
+16-         6: aload         4
+17-         8: instanceof    #32                 // class net/minecraft/world/entity/player/Player
+18-        11: ifeq          23
+19-        14: aload         4
+20-        16: checkcast     #32                 // class net/minecraft/world/entity/player/Player
+21-        19: astore_3
+22-        20: goto          24
+23-        23: return
+24-        24: aload_3
+25-        25: invokevirtual #36                 // Method net/minecraft/world/entity/player/Player.m_7500_:()Z
+26-        28: ifne          51
+27-        31: aload_1
+28:        32: invokevirtual #40                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSource:()Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+29:        35: getstatic     #44                 // Field com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+30-        38: if_acmpne     51
+31-        41: aload_1
+32:        42: invokevirtual #48                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+33-        45: invokevirtual #53                 // Method com/binaris/wizardry/api/content/spell/Spell.isInstantCast:()Z
+34-        48: ifne          52
+35-        51: return
+36-        52: aload_3
+37-        53: invokevirtual #57                 // Method net/minecraft/world/entity/player/Player.m_21205_:()Lnet/minecraft/world/item/ItemStack;
+38-        56: astore        4
+39-        58: aload         4
+40-        60: invokevirtual #63                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+41-        63: instanceof    #65                 // class com/binaris/wizardry/api/content/item/ICastItem
+42-        66: ifeq          80
+43-        69: aload         4
+44-        71: invokevirtual #63                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+45:        74: instanceof    #67                 // class com/binaris/wizardry/api/content/item/IManaItem
+46-        77: ifne          109
+47-        80: aload_3
+48-        81: invokevirtual #70                 // Method net/minecraft/world/entity/player/Player.m_21206_:()Lnet/minecraft/world/item/ItemStack;
+49-        84: astore        4
+50-        86: aload         4
+51-        88: invokevirtual #63                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+52-        91: instanceof    #65                 // class com/binaris/wizardry/api/content/item/ICastItem
+53-        94: ifeq          108
+54-        97: aload         4
+55-        99: invokevirtual #63                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+56:       102: instanceof    #67                 // class com/binaris/wizardry/api/content/item/IManaItem
+57-       105: ifne          109
+58-       108: return
+59-       109: aload         4
+60-       111: invokevirtual #63                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+61:       114: checkcast     #67                 // class com/binaris/wizardry/api/content/item/IManaItem
+62-       117: aload         4
+63:       119: invokeinterface #74,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+64-       124: i2f
+65-       125: aload_1
+66:       126: invokevirtual #78                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getModifiers:()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+67-       129: ldc           #80                 // String ebwizardry.cost
+68-       131: aload_1
+69:       132: invokevirtual #48                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+70-       135: invokevirtual #84                 // Method com/binaris/wizardry/api/content/spell/Spell.getCost:()I
+71-       138: i2f
+72-       139: invokevirtual #90                 // Method com/binaris/wizardry/api/content/spell/internal/SpellModifiers.get:(Ljava/lang/String;F)F
+73-       142: fcmpg
+74-       143: ifge          191
+75-       146: aload_1
+76:       147: invokevirtual #48                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getSpell:()Lcom/binaris/wizardry/api/content/spell/Spell;
+77-       150: invokevirtual #84                 // Method com/binaris/wizardry/api/content/spell/Spell.getCost:()I
+78-       153: iconst_5
+79-       154: idiv
+80-       155: istore        5
+81-       157: aload_3
+82-       158: invokevirtual #94                 // Method net/minecraft/world/entity/player/Player.m_36324_:()Lnet/minecraft/world/food/FoodData;
+83-       161: invokevirtual #99                 // Method net/minecraft/world/food/FoodData.m_38702_:()I
+84-       164: iload         5
+85-       166: if_icmplt     191
+86-       169: aload_3
+87-       170: invokevirtual #94                 // Method net/minecraft/world/entity/player/Player.m_36324_:()Lnet/minecraft/world/food/FoodData;
+88-       173: iload         5
+89-       175: ineg
+90-       176: fconst_0
+91-       177: invokevirtual #103                // Method net/minecraft/world/food/FoodData.m_38707_:(IF)V
+92-       180: aload_1
+93:       181: invokevirtual #78                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.getModifiers:()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+94-       184: ldc           #80                 // String ebwizardry.cost
+95-       186: fconst_0
+96-       187: invokevirtual #107                // Method com/binaris/wizardry/api/content/spell/internal/SpellModifiers.multiplyTotal:(Ljava/lang/String;F)Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+97-       190: pop
+98-       191: return
+99-
+100:  public void onSpellPreCast(com.binaris.wizardry.api.content.event.SpellCastEvent$Pre, com.binaris.wizardry.core.IEffectContext);
+101:    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;Lcom/binaris/wizardry/core/IEffectContext;)V
+102-    Code:
+103-         0: aload_0
+104-         1: aload_1
+105-         2: aload_2
+106-         3: checkcast     #120                // class com/binaris/wizardry/core/ArtifactEffectContext
+107:         6: invokevirtual #122                // Method onSpellPreCast:(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Pre;Lcom/binaris/wizardry/core/ArtifactEffectContext;)V
+108-         9: return
+109-}
+
+====================================
+CLASS: com.binaris.wizardry.content.item.artifact.RecoveryAmuletEffect
+====================================
+54-
+55-  private void healPlayer(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+56-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+57-    Code:
+58-         0: aload_2
+59-         1: invokevirtual #130                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+60-         4: checkcast     #132                // class com/binaris/wizardry/content/item/armor/WizardArmorItem
+61-         7: astore_3
+62-         8: aload_3
+63-         9: aload_2
+64-        10: bipush        8
+65-        12: aload_1
+66:        13: invokevirtual #136                // Method com/binaris/wizardry/content/item/armor/WizardArmorItem.consumeMana:(Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/entity/LivingEntity;)V
+67-        16: aload_1
+68-        17: fconst_1
+69-        18: invokevirtual #140                // Method net/minecraft/world/entity/player/Player.m_5634_:(F)V
+70-        21: return
+71-
+72-  public void onTick(net.minecraft.world.entity.LivingEntity, net.minecraft.world.level.Level, com.binaris.wizardry.core.IEffectContext);
+73-    descriptor: (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lcom/binaris/wizardry/core/IEffectContext;)V
+74-    Code:
+75-         0: aload_0
+76-         1: aload_1
+77-         2: aload_2
+78-         3: aload_3
+--
+94-    Code:
+95-         0: aload_0
+96-         1: invokevirtual #130                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+97-         4: astore_2
+98-         5: aload_2
+99-         6: instanceof    #132                // class com/binaris/wizardry/content/item/armor/WizardArmorItem
+100-         9: ifeq          31
+101-        12: aload_2
+102-        13: checkcast     #132                // class com/binaris/wizardry/content/item/armor/WizardArmorItem
+103-        16: astore_1
+104-        17: aload_1
+105-        18: aload_0
+106:        19: invokevirtual #155                // Method com/binaris/wizardry/content/item/armor/WizardArmorItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+107-        22: bipush        8
+108-        24: if_icmple     31
+109-        27: iconst_1
+110-        28: goto          32
+111-        31: iconst_0
+112-        32: ireturn
+113-}
+
+====================================
+CLASS: com.binaris.wizardry.content.spell.magic.ForceArrowSpell
+====================================
+17-  protected void addArrowExtras(com.binaris.wizardry.api.content.spell.internal.CastContext, com.binaris.wizardry.content.entity.projectile.ForceArrow);
+18-    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/CastContext;Lcom/binaris/wizardry/content/entity/projectile/ForceArrow;)V
+19-    Code:
+20-         0: aload_2
+21-         1: aload_1
+22-         2: invokevirtual #58                 // Method com/binaris/wizardry/api/content/spell/internal/CastContext.modifiers:()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+23-         5: ldc           #60                 // String ebwizardry.cost
+24-         7: aload_0
+25-         8: invokevirtual #64                 // Method getCost:()I
+26-        11: i2f
+27-        12: invokevirtual #70                 // Method com/binaris/wizardry/api/content/spell/internal/SpellModifiers.get:(Ljava/lang/String;F)F
+28-        15: f2i
+29:        16: invokevirtual #74                 // Method com/binaris/wizardry/content/entity/projectile/ForceArrow.setMana:(I)V
+30-        19: return
+31-
+32-  protected com.binaris.wizardry.api.content.spell.properties.SpellProperties properties();
+33-    descriptor: ()Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+34-    Code:
+35-         0: invokestatic  #85                 // Method com/binaris/wizardry/api/content/spell/properties/SpellProperties.builder:()Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties$Builder;
+36-         3: getstatic     #91                 // Field com/binaris/wizardry/setup/registries/SpellTiers.APPRENTICE:Lcom/binaris/wizardry/api/content/spell/SpellTier;
+37-         6: getstatic     #97                 // Field com/binaris/wizardry/setup/registries/Elements.SORCERY:Lcom/binaris/wizardry/api/content/spell/Element;
+38-         9: getstatic     #103                // Field com/binaris/wizardry/api/content/spell/SpellTypes.PROJECTILE:Lcom/binaris/wizardry/api/content/spell/SpellTypes;
+39-        12: getstatic     #109                // Field com/binaris/wizardry/api/content/spell/SpellAction.POINT:Lcom/binaris/wizardry/api/content/spell/SpellAction;
+40-        15: bipush        15
+41-        17: iconst_0
+
+====================================
+CLASS: com.binaris.wizardry.core.gametest.WandTestHandler
+====================================
+253-        34: invokevirtual #184                // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+254-        37: checkcast     #186                // class net/minecraft/world/item/Item
+255-        40: invokestatic  #199                // Method com/binaris/wizardry/api/content/util/CastItemDataHelper.applyUpgrade:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item;)V
+256-        43: aload_1
+257-        44: invokevirtual #205                // Method net/minecraft/world/entity/player/Player.m_150109_:()Lnet/minecraft/world/entity/player/Inventory;
+258-        47: getfield      #211                // Field net/minecraft/world/entity/player/Inventory.f_35974_:Lnet/minecraft/core/NonNullList;
+259-        50: iconst_0
+260-        51: aload_2
+261-        52: invokevirtual #217                // Method net/minecraft/core/NonNullList.set:(ILjava/lang/Object;)Ljava/lang/Object;
+262-        55: pop
+263-        56: aload_2
+264-        57: invokevirtual #28                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+265:        60: checkcast     #219                // class com/binaris/wizardry/api/content/item/IManaItem
+266-        63: astore_3
+267-        64: aload_3
+268-        65: aload_2
+269-        66: aload_3
+270-        67: aload_2
+271:        68: invokeinterface #223,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+272-        73: iconst_1
+273-        74: isub
+274:        75: invokeinterface #227,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.setMana:(Lnet/minecraft/world/item/ItemStack;I)V
+275-        80: aload_1
+276-        81: getstatic     #233                // Field com/binaris/wizardry/setup/registries/EBDamageSources.MAGIC:Lnet/minecraft/resources/ResourceKey;
+277-        84: invokestatic  #237                // Method com/binaris/wizardry/core/gametest/GST.createDamageSource:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/damagesource/DamageSource;
+278-        87: astore        4
+279-        89: aload_0
+280-        90: new           #163                // class net/minecraft/world/phys/Vec3
+281-        93: dup
+282-        94: ldc2_w        #164                // double 2.0d
+283-        97: ldc2_w        #164                // double 2.0d
+284-       100: ldc2_w        #164                // double 2.0d
+285-       103: invokespecial #169                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+286-       106: getstatic     #243                // Field net/minecraft/world/entity/EntityType.f_20557_:Lnet/minecraft/world/entity/EntityType;
+--
+290-       117: new           #251                // class com/binaris/wizardry/api/content/event/EBLivingDeathEvent
+291-       120: dup
+292-       121: aload         5
+293-       123: aload         4
+294-       125: invokespecial #254                // Method com/binaris/wizardry/api/content/event/EBLivingDeathEvent."<init>":(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;)V
+295-       128: astore        6
+296-       130: aload         6
+297-       132: invokestatic  #260                // Method com/binaris/wizardry/content/item/WandUpgradeItem.onPlayerKillMob:(Lcom/binaris/wizardry/api/content/event/EBLivingDeathEvent;)V
+298-       135: aload_0
+299-       136: ldc_w         #262                // String Mana should be recharged by siphon upgrade on player kill mob.
+300-       139: aload_3
+301-       140: aload_2
+302:       141: invokeinterface #223,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getManaCapacity:(Lnet/minecraft/world/item/ItemStack;)I
+303-       146: invokestatic  #268                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+304-       149: aload_3
+305-       150: aload_2
+306:       151: invokeinterface #271,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+307-       156: invokestatic  #268                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+308-       159: invokestatic  #275                // Method com/binaris/wizardry/core/gametest/GST.assertEquals:(Lnet/minecraft/gametest/framework/GameTestHelper;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+309-       162: return
+310-
+311-  static void plainWandExtraUpgradeSlots(net.minecraft.gametest.framework.GameTestHelper);
+312-    descriptor: (Lnet/minecraft/gametest/framework/GameTestHelper;)V
+313-    Code:
+314-         0: getstatic     #289                // Field com/binaris/wizardry/setup/registries/EBItems.RANGE_UPGRADE:Lcom/binaris/wizardry/api/content/DeferredObject;
+315-         3: invokevirtual #184                // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+316-         6: checkcast     #186                // class net/minecraft/world/item/Item
+317-         9: getstatic     #292                // Field com/binaris/wizardry/setup/registries/EBItems.DURATION_UPGRADE:Lcom/binaris/wizardry/api/content/DeferredObject;
+318-        12: invokevirtual #184                // Method com/binaris/wizardry/api/content/DeferredObject.get:()Ljava/lang/Object;
+
+====================================
+CLASS: com.binaris.wizardry.core.gametest.WizardArmorTestHandler
+====================================
+2-public final class com.binaris.wizardry.core.gametest.WizardArmorTestHandler {
+3-  private static final net.minecraft.world.phys.Vec3 PLAYER_POS;
+4-    descriptor: Lnet/minecraft/world/phys/Vec3;
+5-
+6-  static void armorNeverBreaks(net.minecraft.gametest.framework.GameTestHelper, com.binaris.wizardry.content.item.armor.WizardArmorItem);
+7-    descriptor: (Lnet/minecraft/gametest/framework/GameTestHelper;Lcom/binaris/wizardry/content/item/armor/WizardArmorItem;)V
+8-    Code:
+9-         0: aload_1
+10-         1: invokevirtual #20                 // Method com/binaris/wizardry/content/item/armor/WizardArmorItem.m_7968_:()Lnet/minecraft/world/item/ItemStack;
+11-         4: astore_2
+12-         5: aload_2
+13-         6: invokevirtual #26                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+14:         9: checkcast     #28                 // class com/binaris/wizardry/api/content/item/IManaItem
+15-        12: astore_3
+16-        13: aload_0
+17-        14: getstatic     #30                 // Field PLAYER_POS:Lnet/minecraft/world/phys/Vec3;
+18-        17: invokestatic  #36                 // Method com/binaris/wizardry/core/gametest/GST.mockPlayer:(Lnet/minecraft/gametest/framework/GameTestHelper;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/entity/player/Player;
+19-        20: astore        4
+20-        22: aload_2
+21-        23: sipush        9999
+22-        26: aload         4
+23-        28: invokedynamic #55,  0             // InvokeDynamic #0:accept:()Ljava/util/function/Consumer;
+24-        33: invokevirtual #59                 // Method net/minecraft/world/item/ItemStack.m_41622_:(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V
+25-        36: aload_0
+26-        37: ldc           #61                 // String Armor should never be destroyed regardless of damage applied
+27-        39: aload_2
+28-        40: invokevirtual #65                 // Method net/minecraft/world/item/ItemStack.m_41619_:()Z
+29-        43: invokestatic  #69                 // Method com/binaris/wizardry/core/gametest/GST.assertFalse:(Lnet/minecraft/gametest/framework/GameTestHelper;Ljava/lang/String;Z)V
+30-        46: aload_0
+31-        47: ldc           #71                 // String after applied a lot of damage, the armor mana should be 0
+32-        49: aload_3
+33-        50: aload_2
+34:        51: invokeinterface #75,  2           // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.getMana:(Lnet/minecraft/world/item/ItemStack;)I
+35-        56: ifne          63
+36-        59: iconst_1
+37-        60: goto          64
+38-        63: iconst_0
+39-        64: invokestatic  #84                 // Method com/binaris/wizardry/core/gametest/GST.assertTrue:(Lnet/minecraft/gametest/framework/GameTestHelper;Ljava/lang/String;Z)V
+40-        67: aload_0
+41-        68: invokevirtual #88                 // Method net/minecraft/gametest/framework/GameTestHelper.m_177412_:()V
+42-        71: return
+43-
+44-  static void armorAttributesWithMana(net.minecraft.gametest.framework.GameTestHelper, com.binaris.wizardry.content.item.armor.WizardArmorItem);
+45-    descriptor: (Lnet/minecraft/gametest/framework/GameTestHelper;Lcom/binaris/wizardry/content/item/armor/WizardArmorItem;)V
+46-    Code:
+--
+70-  static void armorNoAttributesWithoutMana(net.minecraft.gametest.framework.GameTestHelper, com.binaris.wizardry.content.item.armor.WizardArmorItem);
+71-    descriptor: (Lnet/minecraft/gametest/framework/GameTestHelper;Lcom/binaris/wizardry/content/item/armor/WizardArmorItem;)V
+72-    Code:
+73-         0: aload_1
+74-         1: invokevirtual #20                 // Method com/binaris/wizardry/content/item/armor/WizardArmorItem.m_7968_:()Lnet/minecraft/world/item/ItemStack;
+75-         4: astore_2
+76-         5: aload_2
+77-         6: invokevirtual #26                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+78-         9: checkcast     #16                 // class com/binaris/wizardry/content/item/armor/WizardArmorItem
+79-        12: astore_3
+80-        13: aload_2
+81-        14: invokevirtual #26                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+82:        17: checkcast     #28                 // class com/binaris/wizardry/api/content/item/IManaItem
+83-        20: astore        4
+84-        22: aload         4
+85-        24: aload_2
+86-        25: iconst_0
+87:        26: invokeinterface #137,  3          // InterfaceMethod com/binaris/wizardry/api/content/item/IManaItem.setMana:(Lnet/minecraft/world/item/ItemStack;I)V
+88-        31: aload_3
+89-        32: aload_2
+90-        33: getstatic     #140                // Field net/minecraft/world/entity/EquipmentSlot.HEAD:Lnet/minecraft/world/entity/EquipmentSlot;
+91-        36: invokevirtual #109                // Method com/binaris/wizardry/content/item/armor/WizardArmorItem.getCustomAttributes:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;)Lcom/google/common/collect/Multimap;
+92-        39: astore        5
+93-        41: aload_0
+94-        42: ldc           #142                // String Armor should NOT provide protection attributes when mana is 0
+95-        44: aload         5
+96-        46: getstatic     #117                // Field net/minecraft/world/entity/ai/attributes/Attributes.f_22284_:Lnet/minecraft/world/entity/ai/attributes/Attribute;
+97-        49: invokeinterface #123,  2          // InterfaceMethod com/google/common/collect/Multimap.get:(Ljava/lang/Object;)Ljava/util/Collection;
+98-        54: invokeinterface #128,  1          // InterfaceMethod java/util/Collection.isEmpty:()Z
+99-        59: invokestatic  #84                 // Method com/binaris/wizardry/core/gametest/GST.assertTrue:(Lnet/minecraft/gametest/framework/GameTestHelper;Ljava/lang/String;Z)V
+
+====================================
+CLASS: com.binaris.wizardry.core.mixin.ItemStackMixin
+====================================
+11-         4: aload_0
+12-         5: aload_0
+13-         6: checkcast     #21                 // class net/minecraft/world/item/ItemStack
+14-         9: putfield      #23                 // Field stack:Lnet/minecraft/world/item/ItemStack;
+15-        12: return
+16-
+17-  public void EBWIZARDRY$getTooltipLinesMana(net.minecraft.world.entity.player.Player, net.minecraft.world.item.TooltipFlag, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.util.List<net.minecraft.network.chat.Component>>, java.util.List<net.minecraft.network.chat.Component>);
+18-    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/TooltipFlag;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Ljava/util/List;)V
+19-    Code:
+20-         0: aload_0
+21-         1: getfield      #23                 // Field stack:Lnet/minecraft/world/item/ItemStack;
+22-         4: invokevirtual #46                 // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+23:         7: instanceof    #48                 // class com/binaris/wizardry/api/content/item/IManaItem
+24-        10: ifeq          87
+25-        13: aload         4
+26-        15: aload         4
+27-        17: invokeinterface #54,  1           // InterfaceMethod java/util/List.size:()I
+28-        22: iconst_1
+29-        23: isub
+30-        24: invokeinterface #58,  2           // InterfaceMethod java/util/List.remove:(I)Ljava/lang/Object;
+31-        29: pop
+32-        30: aload         4
+33-        32: ldc           #60                 // String item.ebwizardry.wand.damage_desc
+34-        34: iconst_2
+35-        35: anewarray     #4                  // class java/lang/Object
