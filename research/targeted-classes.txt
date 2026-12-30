@@ -1,0 +1,12 @@
+com/binaris/wizardry/api/content/event/SpellCastEvent$Finish.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Post.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Source.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Tick.class
+com/binaris/wizardry/api/content/event/SpellCastEvent.class
+com/binaris/wizardry/api/content/item/ICastItem.class
+com/binaris/wizardry/api/content/spell/Spell.class
+com/binaris/wizardry/api/content/spell/internal/CastContext.class
+com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.class
+com/binaris/wizardry/api/content/util/CastItemUtils.class

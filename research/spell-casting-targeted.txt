@@ -1,0 +1,1136 @@
+WIZARDRY TARGETED SPELL CASTING RESEARCH
+=== FOUND CLASSES ===
+com/binaris/wizardry/api/content/event/SpellCastEvent$Finish.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Post.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Pre.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Source.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Sources.class
+com/binaris/wizardry/api/content/event/SpellCastEvent$Tick.class
+com/binaris/wizardry/api/content/event/SpellCastEvent.class
+com/binaris/wizardry/api/content/item/ICastItem.class
+com/binaris/wizardry/api/content/spell/Spell.class
+com/binaris/wizardry/api/content/spell/internal/CastContext.class
+com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.class
+com/binaris/wizardry/api/content/util/CastItemUtils.class
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent$Finish
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public class com.binaris.wizardry.api.content.event.SpellCastEvent$Finish extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Finish(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Finish(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;I)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Finish(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;I)V
+
+  public int getTicksCasting();
+    descriptor: ()I
+
+  public boolean canBeCanceled();
+    descriptor: ()Z
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public class com.binaris.wizardry.api.content.event.SpellCastEvent$Finish extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+3:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Finish(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+4-    Code:
+5-         0: aload_0
+6-         1: aload_1
+7-         2: aload_2
+8-         3: aload_3
+9:         4: invokespecial #13                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+10-         7: return
+11-
+12:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Finish(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+13-    Code:
+14-         0: aload_0
+15-         1: aload_1
+16-         2: aload_2
+17-         3: aload_3
+18-         4: aload         4
+19:         6: invokespecial #28                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+20-         9: return
+21-
+22:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Finish(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+23-    Code:
+24-         0: aload_0
+25-         1: aload_1
+26-         2: aload_2
+27-         3: aload_3
+28-         4: dload         4
+29-         6: dload         6
+30-         8: dload         8
+31-        10: aload         10
+32-        12: aload         11
+33:        14: invokespecial #38                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+34-        17: return
+35-
+36-  public int getTicksCasting();
+37-    Code:
+38-         0: aload_0
+39-         1: invokevirtual #52                 // Method getContext:()Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+40-         4: invokevirtual #57                 // Method com/binaris/wizardry/api/content/spell/internal/CastContext.castingTicks:()I
+41-         7: ireturn
+42-
+43-  public boolean canBeCanceled();
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent$Post
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public class com.binaris.wizardry.api.content.event.SpellCastEvent$Post extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Post(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Post(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Post(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public boolean canBeCanceled();
+    descriptor: ()Z
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public class com.binaris.wizardry.api.content.event.SpellCastEvent$Post extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+3:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Post(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+4-    Code:
+5-         0: aload_0
+6-         1: aload_1
+7-         2: aload_2
+8-         3: aload_3
+9:         4: invokespecial #13                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+10-         7: return
+11-
+12:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Post(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+13-    Code:
+14-         0: aload_0
+15-         1: aload_1
+16-         2: aload_2
+17-         3: aload_3
+18-         4: aload         4
+19:         6: invokespecial #27                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+20-         9: return
+21-
+22:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Post(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+23-    Code:
+24-         0: aload_0
+25-         1: aload_1
+26-         2: aload_2
+27-         3: aload_3
+28-         4: dload         4
+29-         6: dload         6
+30-         8: dload         8
+31-        10: aload         10
+32-        12: aload         11
+33:        14: invokespecial #34                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+34-        17: return
+35-
+36-  public boolean canBeCanceled();
+37-    Code:
+38-         0: iconst_0
+39-         1: ireturn
+40-}
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent$Pre
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public class com.binaris.wizardry.api.content.event.SpellCastEvent$Pre extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Pre(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Pre(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Pre(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public boolean canBeCanceled();
+    descriptor: ()Z
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public class com.binaris.wizardry.api.content.event.SpellCastEvent$Pre extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+3:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Pre(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+4-    Code:
+5-         0: aload_0
+6-         1: aload_1
+7-         2: aload_2
+8-         3: aload_3
+9:         4: invokespecial #13                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+10-         7: return
+11-
+12:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Pre(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+13-    Code:
+14-         0: aload_0
+15-         1: aload_1
+16-         2: aload_2
+17-         3: aload_3
+18-         4: aload         4
+19:         6: invokespecial #27                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+20-         9: return
+21-
+22:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Pre(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+23-    Code:
+24-         0: aload_0
+25-         1: aload_1
+26-         2: aload_2
+27-         3: aload_3
+28-         4: dload         4
+29-         6: dload         6
+30-         8: dload         8
+31-        10: aload         10
+32-        12: aload         11
+33:        14: invokespecial #34                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+34-        17: return
+35-
+36-  public boolean canBeCanceled();
+37-    Code:
+38-         0: iconst_1
+39-         1: ireturn
+40-}
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent$Source
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public interface com.binaris.wizardry.api.content.event.SpellCastEvent$Source {
+  public abstract java.lang.String getIdentifier();
+    descriptor: ()Ljava/lang/String;
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public interface com.binaris.wizardry.api.content.event.SpellCastEvent$Source {
+3-  public abstract java.lang.String getIdentifier();
+4-}
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent$Sources
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public final class com.binaris.wizardry.api.content.event.SpellCastEvent$Sources extends java.lang.Enum<com.binaris.wizardry.api.content.event.SpellCastEvent$Sources> implements com.binaris.wizardry.api.content.event.SpellCastEvent$Source {
+  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources WAND;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources SCROLL;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources NPC;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources DISPENSER;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources OTHER;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources COMMAND;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  private final java.lang.String identifier;
+    descriptor: Ljava/lang/String;
+  private static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources[] $VALUES;
+    descriptor: [Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+  public static com.binaris.wizardry.api.content.event.SpellCastEvent$Sources[] values();
+    descriptor: ()[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+
+  public static com.binaris.wizardry.api.content.event.SpellCastEvent$Sources valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+
+  private com.binaris.wizardry.api.content.event.SpellCastEvent$Sources(java.lang.String);
+    descriptor: (Ljava/lang/String;ILjava/lang/String;)V
+
+  public java.lang.String getIdentifier();
+    descriptor: ()Ljava/lang/String;
+
+  private static com.binaris.wizardry.api.content.event.SpellCastEvent$Sources[] $values();
+    descriptor: ()[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+
+  static {};
+    descriptor: ()V
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public final class com.binaris.wizardry.api.content.event.SpellCastEvent$Sources extends java.lang.Enum<com.binaris.wizardry.api.content.event.SpellCastEvent$Sources> implements com.binaris.wizardry.api.content.event.SpellCastEvent$Source {
+3:  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources WAND;
+4-
+5:  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources SCROLL;
+6-
+7:  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources NPC;
+8-
+9:  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources DISPENSER;
+10-
+11:  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources OTHER;
+12-
+13:  public static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources COMMAND;
+14-
+15-  private final java.lang.String identifier;
+16-
+17:  private static final com.binaris.wizardry.api.content.event.SpellCastEvent$Sources[] $VALUES;
+18-
+19:  public static com.binaris.wizardry.api.content.event.SpellCastEvent$Sources[] values();
+20-    Code:
+21:         0: getstatic     #27                 // Field $VALUES:[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+22:         3: invokevirtual #32                 // Method "[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;".clone:()Ljava/lang/Object;
+23:         6: checkcast     #28                 // class "[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;"
+24-         9: areturn
+25-
+26:  public static com.binaris.wizardry.api.content.event.SpellCastEvent$Sources valueOf(java.lang.String);
+27-    Code:
+28:         0: ldc           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+29-         2: aload_0
+30-         3: invokestatic  #37                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+31:         6: checkcast     #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+32-         9: areturn
+33-
+34:  private com.binaris.wizardry.api.content.event.SpellCastEvent$Sources(java.lang.String);
+35-    Code:
+36-         0: aload_0
+37-         1: aload_1
+38-         2: iload_2
+39-         3: invokespecial #44                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+40-         6: aload_0
+41-         7: aload_3
+42-         8: putfield      #46                 // Field identifier:Ljava/lang/String;
+43-        11: return
+44-
+45-  public java.lang.String getIdentifier();
+46-    Code:
+47-         0: aload_0
+48-         1: getfield      #46                 // Field identifier:Ljava/lang/String;
+49-         4: areturn
+50-
+51:  private static com.binaris.wizardry.api.content.event.SpellCastEvent$Sources[] $values();
+52-    Code:
+53-         0: bipush        6
+54:         2: anewarray     #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+55-         5: dup
+56-         6: iconst_0
+57:         7: getstatic     #52                 // Field WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+58-        10: aastore
+59-        11: dup
+60-        12: iconst_1
+61:        13: getstatic     #54                 // Field SCROLL:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+62-        16: aastore
+63-        17: dup
+64-        18: iconst_2
+65:        19: getstatic     #56                 // Field NPC:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+66-        22: aastore
+67-        23: dup
+68-        24: iconst_3
+69:        25: getstatic     #58                 // Field DISPENSER:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+70-        28: aastore
+71-        29: dup
+72-        30: iconst_4
+73:        31: getstatic     #60                 // Field OTHER:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+74-        34: aastore
+75-        35: dup
+76-        36: iconst_5
+77:        37: getstatic     #62                 // Field COMMAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+78-        40: aastore
+79-        41: areturn
+80-
+81-  static {};
+82-    Code:
+83:         0: new           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+84-         3: dup
+85-         4: ldc           #65                 // String WAND
+86-         6: iconst_0
+87-         7: ldc           #67                 // String wand
+88-         9: invokespecial #69                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+89:        12: putstatic     #52                 // Field WAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+90:        15: new           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+91-        18: dup
+92-        19: ldc           #70                 // String SCROLL
+93-        21: iconst_1
+94-        22: ldc           #72                 // String scroll
+95-        24: invokespecial #69                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+96:        27: putstatic     #54                 // Field SCROLL:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+97:        30: new           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+98-        33: dup
+99-        34: ldc           #73                 // String NPC
+100-        36: iconst_2
+101-        37: ldc           #75                 // String npc
+102-        39: invokespecial #69                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+103:        42: putstatic     #56                 // Field NPC:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+104:        45: new           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+105-        48: dup
+106-        49: ldc           #76                 // String DISPENSER
+107-        51: iconst_3
+108-        52: ldc           #78                 // String dispenser
+109-        54: invokespecial #69                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+110:        57: putstatic     #58                 // Field DISPENSER:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+111:        60: new           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+112-        63: dup
+113-        64: ldc           #79                 // String OTHER
+114-        66: iconst_4
+115-        67: ldc           #81                 // String other
+116-        69: invokespecial #69                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+117:        72: putstatic     #60                 // Field OTHER:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+118:        75: new           #2                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Sources
+119-        78: dup
+120-        79: ldc           #82                 // String COMMAND
+121-        81: iconst_5
+122-        82: ldc           #84                 // String command
+123-        84: invokespecial #69                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+124:        87: putstatic     #62                 // Field COMMAND:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+125:        90: invokestatic  #86                 // Method $values:()[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+126:        93: putstatic     #27                 // Field $VALUES:[Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;
+127-        96: return
+128-}
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent$Tick
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public class com.binaris.wizardry.api.content.event.SpellCastEvent$Tick extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Tick(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Tick(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;I)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Tick(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;I)V
+
+  public int getTicksCasting();
+    descriptor: ()I
+
+  public boolean canBeCanceled();
+    descriptor: ()Z
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public class com.binaris.wizardry.api.content.event.SpellCastEvent$Tick extends com.binaris.wizardry.api.content.event.SpellCastEvent {
+3:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Tick(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+4-    Code:
+5-         0: aload_0
+6-         1: aload_1
+7-         2: aload_2
+8-         3: aload_3
+9:         4: invokespecial #13                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+10-         7: return
+11-
+12:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Tick(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+13-    Code:
+14-         0: aload_0
+15-         1: aload_1
+16-         2: aload_2
+17-         3: aload_3
+18-         4: aload         4
+19:         6: invokespecial #28                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+20-         9: return
+21-
+22:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Tick(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, int);
+23-    Code:
+24-         0: aload_0
+25-         1: aload_1
+26-         2: aload_2
+27-         3: aload_3
+28-         4: dload         4
+29-         6: dload         6
+30-         8: dload         8
+31-        10: aload         10
+32-        12: aload         11
+33:        14: invokespecial #38                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+34-        17: return
+35-
+36-  public int getTicksCasting();
+37-    Code:
+38-         0: aload_0
+39-         1: invokevirtual #52                 // Method getContext:()Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+40-         4: invokevirtual #57                 // Method com/binaris/wizardry/api/content/spell/internal/CastContext.castingTicks:()I
+41-         7: ireturn
+42-
+43-  public boolean canBeCanceled();
+
+========================================
+CLASS: com.binaris.wizardry.api.content.event.SpellCastEvent
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "SpellCastEvent.java"
+public abstract class com.binaris.wizardry.api.content.event.SpellCastEvent implements com.binaris.wizardry.core.event.IWizardryEvent {
+  private final com.binaris.wizardry.api.content.spell.Spell spell;
+    descriptor: Lcom/binaris/wizardry/api/content/spell/Spell;
+  private final com.binaris.wizardry.api.content.spell.internal.CastContext context;
+    descriptor: Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+  private final com.binaris.wizardry.api.content.event.SpellCastEvent$Source source;
+    descriptor: Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+  private boolean isCanceled;
+    descriptor: Z
+  public com.binaris.wizardry.api.content.event.SpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public com.binaris.wizardry.api.content.spell.Spell getSpell();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public com.binaris.wizardry.api.content.spell.internal.CastContext getContext();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+
+  public com.binaris.wizardry.api.content.event.SpellCastEvent$Source getSource();
+    descriptor: ()Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+
+  public net.minecraft.world.entity.LivingEntity getCaster();
+    descriptor: ()Lnet/minecraft/world/entity/LivingEntity;
+
+  public net.minecraft.world.level.Level getLevel();
+    descriptor: ()Lnet/minecraft/world/level/Level;
+
+  public com.binaris.wizardry.api.content.spell.internal.SpellModifiers getModifiers();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+
+  public double getX();
+    descriptor: ()D
+
+  public double getY();
+    descriptor: ()D
+
+  public double getZ();
+    descriptor: ()D
+
+  public net.minecraft.core.Direction getDirection();
+    descriptor: ()Lnet/minecraft/core/Direction;
+
+  public boolean isCanceled();
+    descriptor: ()Z
+
+  public void setCanceled(boolean);
+    descriptor: (Z)V
+}
+--- MANA AND CAST BYTECODE ---
+1:Compiled from "SpellCastEvent.java"
+2:public abstract class com.binaris.wizardry.api.content.event.SpellCastEvent implements com.binaris.wizardry.core.event.IWizardryEvent {
+3-  private final com.binaris.wizardry.api.content.spell.Spell spell;
+4-
+5-  private final com.binaris.wizardry.api.content.spell.internal.CastContext context;
+6-
+7:  private final com.binaris.wizardry.api.content.event.SpellCastEvent$Source source;
+8-
+9-  private boolean isCanceled;
+10-
+11:  public com.binaris.wizardry.api.content.event.SpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.CastContext);
+12-    Code:
+13-         0: aload_0
+14-         1: invokespecial #38                 // Method java/lang/Object."<init>":()V
+15-         4: aload_0
+16-         5: aload_2
+17-         6: putfield      #40                 // Field spell:Lcom/binaris/wizardry/api/content/spell/Spell;
+18-         9: aload_0
+19-        10: aload_3
+20-        11: putfield      #42                 // Field context:Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+21-        14: aload_0
+22-        15: aload_1
+23:        16: putfield      #44                 // Field source:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+24-        19: return
+25-
+26:  public com.binaris.wizardry.api.content.event.SpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.entity.LivingEntity, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+27-    Code:
+28-         0: aload_0
+29-         1: aload_1
+30-         2: aload_2
+31-         3: new           #52                 // class com/binaris/wizardry/api/content/spell/internal/EntityCastContext
+32-         6: dup
+33-         7: aload_3
+34-         8: invokevirtual #58                 // Method net/minecraft/world/entity/LivingEntity.m_9236_:()Lnet/minecraft/world/level/Level;
+35-        11: aload_3
+36-        12: getstatic     #64                 // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+37-        15: iconst_0
+38-        16: aconst_null
+39-        17: aload         4
+40-        19: invokespecial #67                 // Method com/binaris/wizardry/api/content/spell/internal/EntityCastContext."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;ILnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+41:        22: invokespecial #69                 // Method "<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+42-        25: return
+43-
+44:  public com.binaris.wizardry.api.content.event.SpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Source, com.binaris.wizardry.api.content.spell.Spell, net.minecraft.world.level.Level, double, double, double, net.minecraft.core.Direction, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+45-    Code:
+46-         0: aload_0
+47-         1: aload_1
+48-         2: aload_2
+49-         3: new           #76                 // class com/binaris/wizardry/api/content/spell/internal/LocationCastContext
+50-         6: dup
+51-         7: aload_3
+52-         8: dload         4
+53-        10: dload         6
+54-        12: dload         8
+55-        14: aload         10
+56-        16: iconst_0
+57-        17: iconst_0
+58-        18: aload         11
+59-        20: invokespecial #79                 // Method com/binaris/wizardry/api/content/spell/internal/LocationCastContext."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/core/Direction;IILcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+60:        23: invokespecial #69                 // Method "<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+61-        26: return
+62-
+63-  public com.binaris.wizardry.api.content.spell.Spell getSpell();
+64-    Code:
+65-         0: aload_0
+66-         1: getfield      #40                 // Field spell:Lcom/binaris/wizardry/api/content/spell/Spell;
+67-         4: areturn
+68-
+69-  public com.binaris.wizardry.api.content.spell.internal.CastContext getContext();
+70-    Code:
+71-         0: aload_0
+72-         1: getfield      #42                 // Field context:Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+73-         4: areturn
+74-
+75:  public com.binaris.wizardry.api.content.event.SpellCastEvent$Source getSource();
+76-    Code:
+77-         0: aload_0
+78:         1: getfield      #44                 // Field source:Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;
+79-         4: areturn
+80-
+81-  public net.minecraft.world.entity.LivingEntity getCaster();
+82-    Code:
+83-         0: aload_0
+84-         1: getfield      #42                 // Field context:Lcom/binaris/wizardry/api/content/spell/internal/CastContext;
+85-         4: invokevirtual #100                // Method com/binaris/wizardry/api/content/spell/internal/CastContext.caster:()Lnet/minecraft/world/entity/LivingEntity;
+86-         7: areturn
+87-
+88-  public net.minecraft.world.level.Level getLevel();
+
+========================================
+CLASS: com.binaris.wizardry.api.content.item.ICastItem
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "ICastItem.java"
+public interface com.binaris.wizardry.api.content.item.ICastItem {
+  public abstract boolean canCast(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+
+  public abstract boolean cast(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+
+  public abstract com.binaris.wizardry.api.content.spell.Spell getCurrentSpell(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public default com.binaris.wizardry.api.content.spell.Spell getNextSpell(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public default com.binaris.wizardry.api.content.spell.Spell getPreviousSpell(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public default com.binaris.wizardry.api.content.spell.Spell[] getSpells(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)[Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public default void selectNextSpell(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)V
+
+  public default void selectPreviousSpell(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)V
+
+  public default boolean selectSpell(net.minecraft.world.item.ItemStack, int);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;I)Z
+
+  public default int getCurrentCooldown(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;)I
+
+  public default int getCurrentMaxCooldown(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)I
+
+  public abstract boolean showSpellHUD(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z
+
+  public default boolean showSpellsInWorkbench(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Z
+}
+--- MANA AND CAST BYTECODE ---
+1-Compiled from "ICastItem.java"
+2-public interface com.binaris.wizardry.api.content.item.ICastItem {
+3:  public abstract boolean canCast(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+4-
+5:  public abstract boolean cast(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+6-
+7-  public abstract com.binaris.wizardry.api.content.spell.Spell getCurrentSpell(net.minecraft.world.item.ItemStack);
+8-
+9-  public default com.binaris.wizardry.api.content.spell.Spell getNextSpell(net.minecraft.world.item.ItemStack);
+10-    Code:
+11-         0: aload_0
+12-         1: aload_1
+13-         2: invokeinterface #14,  2           // InterfaceMethod getCurrentSpell:(Lnet/minecraft/world/item/ItemStack;)Lcom/binaris/wizardry/api/content/spell/Spell;
+14-         7: areturn
+15-
+
+========================================
+CLASS: com.binaris.wizardry.api.content.spell.Spell
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "Spell.java"
+public abstract class com.binaris.wizardry.api.content.spell.Spell {
+  protected float volume;
+    descriptor: F
+  protected float pitch;
+    descriptor: F
+  protected float pitchVariation;
+    descriptor: F
+  private java.lang.String descriptionId;
+    descriptor: Ljava/lang/String;
+  private net.minecraft.resources.ResourceLocation location;
+    descriptor: Lnet/minecraft/resources/ResourceLocation;
+  private net.minecraft.resources.ResourceLocation icon;
+    descriptor: Lnet/minecraft/resources/ResourceLocation;
+  private com.binaris.wizardry.api.content.spell.properties.SpellProperties properties;
+    descriptor: Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+  public com.binaris.wizardry.api.content.spell.Spell();
+    descriptor: ()V
+
+  public abstract boolean cast(com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+
+  public boolean cast(com.binaris.wizardry.api.content.spell.internal.EntityCastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/EntityCastContext;)Z
+
+  public boolean cast(com.binaris.wizardry.api.content.spell.internal.LocationCastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/LocationCastContext;)Z
+
+  public void endCast(com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public void onCharge(com.binaris.wizardry.api.content.spell.internal.CastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+
+  public boolean isInstantCast();
+    descriptor: ()Z
+
+  public boolean canCastByEntity();
+    descriptor: ()Z
+
+  public boolean canCastByLocation();
+    descriptor: ()Z
+
+  public boolean requiresPacket();
+    descriptor: ()Z
+
+  public net.minecraft.network.chat.Component getDescriptionFormatted();
+    descriptor: ()Lnet/minecraft/network/chat/Component;
+
+  protected java.lang.String getOrCreateDescriptionId();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getDescriptionId();
+    descriptor: ()Ljava/lang/String;
+
+  protected net.minecraft.resources.ResourceLocation getOrCreateLocation();
+    descriptor: ()Lnet/minecraft/resources/ResourceLocation;
+
+  public net.minecraft.resources.ResourceLocation getLocation();
+    descriptor: ()Lnet/minecraft/resources/ResourceLocation;
+
+  public net.minecraft.network.chat.Component getDesc();
+    descriptor: ()Lnet/minecraft/network/chat/Component;
+
+  public net.minecraft.resources.ResourceLocation getIcon();
+    descriptor: ()Lnet/minecraft/resources/ResourceLocation;
+
+  public final com.binaris.wizardry.api.content.spell.properties.SpellProperties getProperties();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+
+  protected abstract com.binaris.wizardry.api.content.spell.properties.SpellProperties properties();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+
+  public final com.binaris.wizardry.api.content.spell.Spell assignProperties(com.binaris.wizardry.api.content.spell.properties.SpellProperties);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;)Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public final <T> T property(com.binaris.wizardry.api.content.spell.properties.SpellProperty<T>);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/properties/SpellProperty;)Ljava/lang/Object;
+
+  public int getChargeUp();
+    descriptor: ()I
+
+  public com.binaris.wizardry.api.content.spell.SpellType getType();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/SpellType;
+
+  public com.binaris.wizardry.api.content.spell.SpellAction getAction();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/SpellAction;
+
+  public com.binaris.wizardry.api.content.spell.Element getElement();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/Element;
+
+  public com.binaris.wizardry.api.content.spell.SpellTier getTier();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/SpellTier;
+
+  public int getCost();
+    descriptor: ()I
+
+  public int getCooldown();
+    descriptor: ()I
+
+  public boolean isEnabled(com.binaris.wizardry.api.content.spell.SpellContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/SpellContext;)Z
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.binaris.wizardry.api.content.spell.Spell soundValues(float, float, float);
+    descriptor: (FFF)Lcom/binaris/wizardry/api/content/spell/Spell;
+
+  public float getVolume();
+    descriptor: ()F
+
+  public float getPitch();
+    descriptor: ()F
+
+  public float getPitchVariation();
+    descriptor: ()F
+
+  protected void playSound(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, int, int);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;II)V
+
+  protected void playSound(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, int, int);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;II)V
+
+  protected void playSound(net.minecraft.world.level.Level, double, double, double, int, int);
+    descriptor: (Lnet/minecraft/world/level/Level;DDDII)V
+
+  protected final void playSoundLoop(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, int);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)V
+
+  protected final void playSoundLoop(net.minecraft.world.level.Level, double, double, double, int, int);
+    descriptor: (Lnet/minecraft/world/level/Level;DDDII)V
+
+  protected net.minecraft.sounds.SoundEvent[] getLoopSounds();
+    descriptor: ()[Lnet/minecraft/sounds/SoundEvent;
+
+  private static net.minecraft.sounds.SoundEvent[] lambda$getLoopSounds$1(int);
+    descriptor: (I)[Lnet/minecraft/sounds/SoundEvent;
+
+  private net.minecraft.sounds.SoundEvent lambda$getLoopSounds$0(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lnet/minecraft/sounds/SoundEvent;
+}
+--- MANA AND CAST BYTECODE ---
+29-        16: putfield      #31                 // Field pitchVariation:F
+30-        19: aload_0
+31-        20: invokestatic  #37                 // Method com/binaris/wizardry/api/content/spell/properties/SpellProperties.empty:()Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+32-        23: putfield      #39                 // Field properties:Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+33-        26: aload_0
+34-        27: aload_0
+35-        28: invokevirtual #41                 // Method properties:()Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+36-        31: putfield      #39                 // Field properties:Lcom/binaris/wizardry/api/content/spell/properties/SpellProperties;
+37-        34: return
+38-
+39:  public abstract boolean cast(com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+40-
+41:  public boolean cast(com.binaris.wizardry.api.content.spell.internal.EntityCastContext);
+42-    Code:
+43-         0: iconst_0
+44-         1: ireturn
+45-
+46:  public boolean cast(com.binaris.wizardry.api.content.spell.internal.LocationCastContext);
+47-    Code:
+48-         0: iconst_0
+49-         1: ireturn
+50-
+51:  public void endCast(com.binaris.wizardry.api.content.spell.internal.CastContext);
+52-    Code:
+53-         0: return
+54-
+55-  public void onCharge(com.binaris.wizardry.api.content.spell.internal.CastContext);
+56-    Code:
+57-         0: return
+58-
+59:  public boolean isInstantCast();
+60-    Code:
+61-         0: iconst_1
+62-         1: ireturn
+63-
+64:  public boolean canCastByEntity();
+65-    Code:
+66-         0: iconst_0
+67-         1: ireturn
+68-
+69:  public boolean canCastByLocation();
+70-    Code:
+71-         0: iconst_0
+72-         1: ireturn
+73-
+74-  public boolean requiresPacket();
+75-    Code:
+76-         0: iconst_1
+77-         1: ireturn
+78-
+79-  public net.minecraft.network.chat.Component getDescriptionFormatted();
+--
+392-        22: getfield      #29                 // Field pitch:F
+393-        25: aload_0
+394-        26: getfield      #31                 // Field pitchVariation:F
+395-        29: aload_1
+396-        30: getfield      #282                // Field net/minecraft/world/level/Level.f_46441_:Lnet/minecraft/util/RandomSource;
+397-        33: invokeinterface #287,  1          // InterfaceMethod net/minecraft/util/RandomSource.m_188501_:()F
+398-        38: ldc_w         #288                // float 0.5f
+399-        41: fsub
+400-        42: fmul
+401-        43: fadd
+402:        44: invokestatic  #314                // Method com/binaris/wizardry/core/ClientSpellSoundManager.playSpellSoundLoop:(Lnet/minecraft/world/entity/LivingEntity;Lcom/binaris/wizardry/api/content/spell/Spell;[Lnet/minecraft/sounds/SoundEvent;FF)V
+403-        47: return
+404-
+405-  protected final void playSoundLoop(net.minecraft.world.level.Level, double, double, double, int, int);
+406-    Code:
+407-         0: aload_0
+408-         1: invokevirtual #308                // Method getLoopSounds:()[Lnet/minecraft/sounds/SoundEvent;
+409-         4: astore        10
+410-         6: iload         8
+411-         8: ifne          66
+412-        11: aload_1
+--
+429-        42: aload_0
+430-        43: getfield      #31                 // Field pitchVariation:F
+431-        46: aload_1
+432-        47: getfield      #282                // Field net/minecraft/world/level/Level.f_46441_:Lnet/minecraft/util/RandomSource;
+433-        50: invokeinterface #287,  1          // InterfaceMethod net/minecraft/util/RandomSource.m_188501_:()F
+434-        55: ldc_w         #288                // float 0.5f
+435-        58: fsub
+436-        59: fmul
+437-        60: fadd
+438-        61: iload         9
+439:        63: invokestatic  #317                // Method com/binaris/wizardry/core/ClientSpellSoundManager.playSpellSoundLoop:(Lnet/minecraft/world/level/Level;DDDLcom/binaris/wizardry/api/content/spell/Spell;[Lnet/minecraft/sounds/SoundEvent;FFI)V
+440-        66: return
+441-
+442-  protected net.minecraft.sounds.SoundEvent[] getLoopSounds();
+443-    Code:
+444-         0: ldc_w         #322                // String start
+445-         3: ldc_w         #324                // String loop
+446-         6: ldc_w         #326                // String end
+447-         9: invokestatic  #332                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+448-        12: astore_1
+449-        13: aload_1
+
+========================================
+CLASS: com.binaris.wizardry.api.content.spell.internal.CastContext
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "CastContext.java"
+public class com.binaris.wizardry.api.content.spell.internal.CastContext {
+  protected net.minecraft.world.level.Level world;
+    descriptor: Lnet/minecraft/world/level/Level;
+  protected int castingTicks;
+    descriptor: I
+  protected com.binaris.wizardry.api.content.spell.internal.SpellModifiers modifiers;
+    descriptor: Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+  protected net.minecraft.world.entity.LivingEntity caster;
+    descriptor: Lnet/minecraft/world/entity/LivingEntity;
+  public com.binaris.wizardry.api.content.spell.internal.CastContext(net.minecraft.world.level.Level, int, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lnet/minecraft/world/level/Level;ILcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public com.binaris.wizardry.api.content.spell.internal.CastContext(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, int, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;ILcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public net.minecraft.world.entity.LivingEntity caster();
+    descriptor: ()Lnet/minecraft/world/entity/LivingEntity;
+
+  public net.minecraft.world.level.Level world();
+    descriptor: ()Lnet/minecraft/world/level/Level;
+
+  public int castingTicks();
+    descriptor: ()I
+
+  public com.binaris.wizardry.api.content.spell.internal.SpellModifiers modifiers();
+    descriptor: ()Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+
+  public void castingTicks(int);
+    descriptor: (I)V
+
+  public void modifiers(com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+}
+--- MANA AND CAST BYTECODE ---
+
+========================================
+CLASS: com.binaris.wizardry.api.content.spell.internal.PlayerCastContext
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "PlayerCastContext.java"
+public class com.binaris.wizardry.api.content.spell.internal.PlayerCastContext extends com.binaris.wizardry.api.content.spell.internal.CastContext {
+  private final net.minecraft.world.InteractionHand hand;
+    descriptor: Lnet/minecraft/world/InteractionHand;
+  public com.binaris.wizardry.api.content.spell.internal.PlayerCastContext(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, int, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;ILcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)V
+
+  public net.minecraft.world.entity.player.Player caster();
+    descriptor: ()Lnet/minecraft/world/entity/player/Player;
+
+  public net.minecraft.world.InteractionHand hand();
+    descriptor: ()Lnet/minecraft/world/InteractionHand;
+
+  public net.minecraft.world.entity.LivingEntity caster();
+    descriptor: ()Lnet/minecraft/world/entity/LivingEntity;
+}
+--- MANA AND CAST BYTECODE ---
+
+========================================
+CLASS: com.binaris.wizardry.api.content.util.CastItemUtils
+========================================
+--- METHOD SIGNATURES ---
+Compiled from "CastItemUtils.java"
+public final class com.binaris.wizardry.api.content.util.CastItemUtils {
+  private static final float SECOND_TIME_PROGRESSION_MODIFIER;
+    descriptor: F
+  public static boolean fireSpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Sources, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+
+  public static void applyCooldownForfeit(net.minecraft.world.entity.player.Player, int);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;I)V
+
+  public static void trackSpellUsage(net.minecraft.world.entity.player.Player, com.binaris.wizardry.api.content.spell.Spell);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;)V
+
+  public static boolean executeSpellCast(com.binaris.wizardry.api.content.event.SpellCastEvent$Sources, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+    descriptor: (Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Sources;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+
+  public static void sendSpellCastPacket(net.minecraft.world.entity.player.Player, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+    descriptor: (Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)V
+
+  public static com.binaris.wizardry.api.content.spell.internal.SpellModifiers calculateModifiers(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, com.binaris.wizardry.api.content.spell.Spell);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lcom/binaris/wizardry/api/content/spell/Spell;)Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+
+  private static void applyModifierUpgrade(net.minecraft.world.item.ItemStack, com.binaris.wizardry.api.content.spell.internal.SpellModifiers, java.util.function.Supplier<? extends net.minecraft.world.item.Item>, java.lang.String, float);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;Ljava/util/function/Supplier;Ljava/lang/String;F)V
+
+  public static int getAccumulatedCastCost(com.binaris.wizardry.api.content.spell.Spell, int, int);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/Spell;II)I
+
+  public static int getDistributedCastCost(int, int);
+    descriptor: (II)I
+
+  public static int calcCastProgression(com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)I
+
+  public static int calcCastCooldown(com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)I
+
+  public static int calcCastCost(com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)I
+
+  public static int calcCharge(com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.SpellModifiers);
+    descriptor: (Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;)I
+
+  private com.binaris.wizardry.api.content.util.CastItemUtils();
+    descriptor: ()V
+}
+--- MANA AND CAST BYTECODE ---
+1-Compiled from "CastItemUtils.java"
+2-public final class com.binaris.wizardry.api.content.util.CastItemUtils {
+3-  private static final float SECOND_TIME_PROGRESSION_MODIFIER;
+4-
+5:  public static boolean fireSpellCastEvent(com.binaris.wizardry.api.content.event.SpellCastEvent$Sources, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+6-    Code:
+7-         0: aload_2
+8-         1: invokevirtual #33                 // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.castingTicks:()I
+9-         4: ifne          20
+10:         7: new           #7                  // class com/binaris/wizardry/api/content/event/SpellCastEvent$Pre
+11-        10: dup
+12-        11: aload_0
+13-        12: aload_1
+14-        13: aload_2
+15:        14: invokespecial #37                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Pre."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+16-        17: goto          30
+17:        20: new           #15                 // class com/binaris/wizardry/api/content/event/SpellCastEvent$Tick
+18-        23: dup
+19-        24: aload_0
+20-        25: aload_1
+21-        26: aload_2
+22:        27: invokespecial #38                 // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Tick."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+23-        30: astore_3
+24-        31: aload_3
+25-        32: invokestatic  #44                 // Method com/binaris/wizardry/core/event/WizardryEventBus.fireEvent:(Lcom/binaris/wizardry/core/event/IWizardryEvent;)Z
+26-        35: ireturn
+27-
+28-  public static void applyCooldownForfeit(net.minecraft.world.entity.player.Player, int);
+29-    Code:
+30-         0: aload_0
+31-         1: invokevirtual #60                 // Method net/minecraft/world/entity/player/Player.m_36335_:()Lnet/minecraft/world/item/ItemCooldowns;
+32-         4: aload_0
+--
+41-         0: getstatic     #88                 // Field com/binaris/wizardry/core/platform/Services.OBJECT_DATA:Lcom/binaris/wizardry/core/platform/services/IObjectData;
+42-         3: aload_0
+43-         4: invokeinterface #94,  2           // InterfaceMethod com/binaris/wizardry/core/platform/services/IObjectData.getWizardData:(Lnet/minecraft/world/entity/player/Player;)Lcom/binaris/wizardry/api/content/data/WizardData;
+44-         9: aload_1
+45-        10: aload_0
+46-        11: invokevirtual #98                 // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+47-        14: invokevirtual #104                // Method net/minecraft/world/level/Level.m_46467_:()J
+48-        17: invokeinterface #110,  4          // InterfaceMethod com/binaris/wizardry/api/content/data/WizardData.trackRecentSpell:(Lcom/binaris/wizardry/api/content/spell/Spell;J)V
+49-        22: return
+50-
+51:  public static boolean executeSpellCast(com.binaris.wizardry.api.content.event.SpellCastEvent$Sources, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+52-    Code:
+53-         0: aload_1
+54-         1: aload_2
+55-         2: invokevirtual #117                // Method com/binaris/wizardry/api/content/spell/Spell.cast:(Lcom/binaris/wizardry/api/content/spell/internal/PlayerCastContext;)Z
+56-         5: ifne          10
+57-         8: iconst_0
+58-         9: ireturn
+59-        10: aload_2
+60-        11: invokevirtual #33                 // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.castingTicks:()I
+61-        14: ifne          31
+62:        17: new           #18                 // class com/binaris/wizardry/api/content/event/SpellCastEvent$Post
+63-        20: dup
+64-        21: aload_0
+65-        22: aload_1
+66-        23: aload_2
+67:        24: invokespecial #118                // Method com/binaris/wizardry/api/content/event/SpellCastEvent$Post."<init>":(Lcom/binaris/wizardry/api/content/event/SpellCastEvent$Source;Lcom/binaris/wizardry/api/content/spell/Spell;Lcom/binaris/wizardry/api/content/spell/internal/CastContext;)V
+68-        27: invokestatic  #44                 // Method com/binaris/wizardry/core/event/WizardryEventBus.fireEvent:(Lcom/binaris/wizardry/core/event/IWizardryEvent;)Z
+69-        30: pop
+70-        31: iconst_1
+71-        32: ireturn
+72-
+73-  public static void sendSpellCastPacket(net.minecraft.world.entity.player.Player, com.binaris.wizardry.api.content.spell.Spell, com.binaris.wizardry.api.content.spell.internal.PlayerCastContext);
+74-    Code:
+75-         0: aload_2
+76-         1: invokevirtual #123                // Method com/binaris/wizardry/api/content/spell/internal/PlayerCastContext.world:()Lnet/minecraft/world/level/Level;
+77-         4: getfield      #127                // Field net/minecraft/world/level/Level.f_46443_:Z
+--
+139-        76: getstatic     #223                // Field com/binaris/wizardry/setup/registries/EBItems.COOLDOWN_UPGRADE:Lcom/binaris/wizardry/api/content/DeferredObject;
+140-        79: ldc           #225                // String ebwizardry.cooldown
+141-        81: getstatic     #228                // Field com/binaris/wizardry/core/config/EBServerConfig.COOLDOWN_REDUCTION_PER_LEVEL:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+142-        84: invokevirtual #194                // Method com/binaris/wizardry/core/config/option/ConfigOption.get:()Ljava/lang/Object;
+143-        87: checkcast     #196                // class java/lang/Float
+144-        90: invokevirtual #200                // Method java/lang/Float.floatValue:()F
+145-        93: fneg
+146-        94: invokestatic  #204                // Method applyModifierUpgrade:(Lnet/minecraft/world/item/ItemStack;Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;Ljava/util/function/Supplier;Ljava/lang/String;F)V
+147-        97: getstatic     #88                 // Field com/binaris/wizardry/core/platform/Services.OBJECT_DATA:Lcom/binaris/wizardry/core/platform/services/IObjectData;
+148-       100: aload_1
+149:       101: invokeinterface #232,  2          // InterfaceMethod com/binaris/wizardry/core/platform/services/IObjectData.getSpellManagerData:(Lnet/minecraft/world/entity/player/Player;)Lcom/binaris/wizardry/api/content/data/SpellManagerData;
+150-       106: astore        4
+151-       108: getstatic     #88                 // Field com/binaris/wizardry/core/platform/Services.OBJECT_DATA:Lcom/binaris/wizardry/core/platform/services/IObjectData;
+152-       111: aload_1
+153-       112: invokeinterface #94,  2           // InterfaceMethod com/binaris/wizardry/core/platform/services/IObjectData.getWizardData:(Lnet/minecraft/world/entity/player/Player;)Lcom/binaris/wizardry/api/content/data/WizardData;
+154-       117: astore        5
+155-       119: aload         5
+156-       121: aload_2
+157-       122: invokeinterface #236,  2          // InterfaceMethod com/binaris/wizardry/api/content/data/WizardData.countRecentCasts:(Lcom/binaris/wizardry/api/content/spell/Spell;)I
+158-       127: i2d
+159-       128: getstatic     #239                // Field com/binaris/wizardry/core/config/EBServerConfig.MAX_RECENT_SPELLS:Lcom/binaris/wizardry/core/config/option/ConfigOption;
+--
+227-       278: invokeinterface #274,  2          // InterfaceMethod com/binaris/wizardry/api/content/item/ITierValue.getTier:(Lnet/minecraft/world/item/ItemStack;)Lcom/binaris/wizardry/api/content/spell/SpellTier;
+228-       283: invokevirtual #291                // Method com/binaris/wizardry/api/content/spell/SpellTier.next:()Lcom/binaris/wizardry/api/content/spell/SpellTier;
+229-       286: invokeinterface #295,  2          // InterfaceMethod com/binaris/wizardry/api/content/data/WizardData.hasReachedTier:(Lcom/binaris/wizardry/api/content/spell/SpellTier;)Z
+230-       291: ifne          301
+231-       294: fload         6
+232-       296: ldc           #25                 // float 1.5f
+233-       298: fmul
+234-       299: fstore        6
+235-       301: aload         4
+236-       303: aload_2
+237:       304: invokeinterface #299,  2          // InterfaceMethod com/binaris/wizardry/api/content/data/SpellManagerData.hasSpellBeenDiscovered:(Lcom/binaris/wizardry/api/content/spell/Spell;)Z
+238-       309: ifne          320
+239-       312: fload         6
+240-       314: ldc_w         #300                // float 5.0f
+241-       317: fmul
+242-       318: fstore        6
+243-       320: aload_3
+244-       321: ldc_w         #302                // String ebwizardry.progression
+245-       324: fload         6
+246-       326: invokevirtual #286                // Method com/binaris/wizardry/api/content/spell/internal/SpellModifiers.multiplyTotal:(Ljava/lang/String;F)Lcom/binaris/wizardry/api/content/spell/internal/SpellModifiers;
+247-       329: pop
