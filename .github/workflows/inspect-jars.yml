@@ -1,53 +1,65 @@
 
-name: Inspect Wizardry Spell Mana Usage
+name: Inspect Wizardry Spell Casting
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   inspect:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository files
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find Wizardry jar
+      - name: Locate Wizardry Redux
         run: |
           WIZARDRY=$(find . -type f -name '*electroblobs-wizardry-redux*.jar' | head -n 1)
 
           if [ -z "$WIZARDRY" ]; then
-            echo "ERROR: Wizardry Redux JAR not found"
-            find . -type f
+            echo "Wizardry Redux JAR not found!"
             exit 1
           fi
 
-          echo "Found: $WIZARDRY"
           echo "WIZARDRY=$WIZARDRY" >> "$GITHUB_ENV"
 
-      - name: Find spell and mana classes
+      - name: Inspect spell casting classes
         run: |
-          echo "=== RELEVANT CLASSES ==="
+          mkdir -p research
+          REPORT="research/spell-casting-report.txt"
 
-          jar tf "$WIZARDRY" | grep -Ei \
-            'spell|wand|casting|mana' || true
-
-      - name: Inspect mana usage in bytecode
-        run: |
-          echo "=== SEARCHING FOR MANA CONSUMPTION ==="
+          echo "WIZARDRY SPELL CASTING REPORT" > "$REPORT"
 
           jar tf "$WIZARDRY" \
-            | grep '\.class$' \
-            | sed 's#/#.#g; s#\.class$##' \
-            | while read CLASS; do
+            | grep -E '(PlayerCastContext|CastContext|Spell|CastItemUtils|ICastItem|SpellCastEvent).*\.class$' \
+            > research/classes.txt || true
 
-                RESULT=$(javap -classpath "$WIZARDRY" -p -c "$CLASS" 2>/dev/null \
-                  | grep -n -C 5 -Ei \
-                  'consumeMana|rechargeMana|getMana|setMana|SpellCastEvent|castSpell|canCast' || true)
+          while IFS= read -r CLASS_PATH; do
+            [ -z "$CLASS_PATH" ] && continue
 
-                if [ -n "$RESULT" ]; then
-                  echo ""
-                  echo "===== $CLASS ====="
-                  echo "$RESULT"
-                fi
-              done
+            CLASS=$(echo "$CLASS_PATH" | sed 's#/#.#g; s#\.class$##')
+
+            echo "" >> "$REPORT"
+            echo "===== $CLASS =====" >> "$REPORT"
+
+            javap -classpath "$WIZARDRY" -p -c -s "$CLASS" \
+              >> "$REPORT" 2>&1 || true
+
+          done < research/classes.txt
+
+      - name: Publish report to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add research/spell-casting-report.txt research/classes.txt
+
+          if git diff --cached --quiet; then
+            echo "No report changes"
+          else
+            git commit -m "Add Wizardry spell casting research"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
